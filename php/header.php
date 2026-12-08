@@ -1,15 +1,15 @@
 <?php
 // Haut de page commun a toutes les pages.
 // Avant de faire include, chaque page definit :
-//   $titre -> le titre de l'onglet
-//   $page  -> le nom du fichier, pour souligner le bon lien du menu
+//   $titre -> le titre de l'onglet (et le nom de la page dans le footer)
+//   $page  -> le nom du fichier, pour marquer le bon lien du menu
 //   $role  -> "medecin" pour le menu medecin (sinon menu patient)
 
 if (!isset($role)) {
     $role = "patient";
 }
 
-// liens du menu : nom du fichier => texte affiche
+// liens du milieu : nom du fichier => texte affiche
 if ($role == "medecin") {
     $menu = array(
         "salle-attente.php" => "Salle d'attente",
@@ -39,22 +39,23 @@ if ($role == "medecin") {
 <body>
     <header>
         <div class="barre">
-            <a href="index.php" class="logo">medigo</a>
-            <nav>
-                <ul>
-                    <?php
-                    // on affiche chaque lien du menu
-                    // si c'est la page actuelle, on ajoute la classe "actif" (lien souligne)
-                    foreach ($menu as $lien => $nom) {
-                        if ($lien == $page) {
-                            echo '<li><a href="' . $lien . '" class="actif">' . $nom . '</a></li>';
-                        } else {
-                            echo '<li><a href="' . $lien . '">' . $nom . '</a></li>';
-                        }
+            <a href="index.php" class="logo"><img src="images/logo-medigo.svg" alt="Medigo"></a>
+
+            <ul class="menu-centre">
+                <?php
+                // si c'est la page actuelle, on ajoute la classe "actif" (texte en gras)
+                foreach ($menu as $lien => $nom) {
+                    if ($lien == $page) {
+                        echo '<li><a href="' . $lien . '" class="actif">' . $nom . '</a></li>';
+                    } else {
+                        echo '<li><a href="' . $lien . '">' . $nom . '</a></li>';
                     }
-                    ?>
-                </ul>
-            </nav>
+                }
+                ?>
+            </ul>
+
+            <!-- lien de droite : souligne quand on est sur la page -->
+            <a href="parametres.php" class="lien-droite<?php if ($page == "parametres.php") { echo " actif"; } ?>">Paramètres</a>
         </div>
     </header>
     <main>
