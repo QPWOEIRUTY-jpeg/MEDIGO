@@ -1,0 +1,127 @@
+/* ===== Medigo – Option A (Poppins + Inter) avec les couleurs de l'option B ===== */
+:root {
+  --blanc: #FFFFFF;
+  --fond: #F7F9FC;        /* fond des sections */
+  --accent: #0B3C5D;      /* bleu nuit : boutons, bandeaux, liens */
+  --accent-fonce: #072A42;/* survol */
+  --titre: #1B3A57;       /* titres */
+  --texte: #1F2933;       /* texte principal */
+  --gris: #5B6B7F;        /* texte secondaire */
+  --bordure: #6B7A99;     /* contour des cartes */
+  --bordure-claire: #D9E1EA;
+  --vert-fond: #E8F3E8;   /* « C'est votre tour » */
+  --vert: #3E7B3E;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background: var(--blanc);
+  color: var(--texte);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, .logo, .bouton, nav a { font-family: "Poppins", Arial, sans-serif; }
+h1 { color: var(--titre); font-size: 2rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.4rem; }
+h2 { color: var(--titre); font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ----- En-tête ----- */
+header { background: var(--blanc); border-bottom: 1px solid var(--bordure-claire); }
+.barre {
+  max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.logo { font-size: 1.6rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+nav ul { list-style: none; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+nav a { color: var(--texte); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+nav a:hover, nav a.actif { color: var(--accent); border-bottom: 2px solid var(--accent); }
+
+/* ----- Contenu ----- */
+main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+.sous-titre { color: var(--gris); margin-bottom: 2rem; }
+.note { color: var(--gris); font-size: 0.9rem; margin-top: 1.5rem; }
+
+/* Carte avec bandeau en haut (style option A) */
+.carte {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-top: 10px solid var(--accent);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.bouton {
+  display: inline-block;
+  background: var(--accent); color: var(--blanc);
+  border: 2px solid var(--accent); border-radius: 8px;
+  padding: 0.75rem 1.4rem;
+  font-size: 1rem; font-weight: 600;
+  text-decoration: none; text-align: center; cursor: pointer;
+  transition: background 0.2s;
+}
+.bouton:hover { background: var(--accent-fonce); border-color: var(--accent-fonce); }
+.bouton.secondaire { background: var(--blanc); color: var(--accent); }
+.bouton.secondaire:hover { background: var(--fond); }
+
+.tour {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--vert-fond); color: var(--vert);
+  border-radius: 999px; padding: 0.7rem 1.4rem; font-weight: 500;
+}
+.tour::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--vert); }
+
+.badge {
+  display: inline-block; background: var(--fond); color: var(--accent);
+  border: 1px solid var(--bordure-claire); border-radius: 20px;
+  padding: 0.15rem 0.8rem; font-size: 0.85rem; font-weight: 600;
+}
+
+/* ----- Accueil ----- */
+.accueil { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start; }
+.accueil h1 { font-size: 2.6rem; }
+.actions { display: flex; flex-direction: column; gap: 0.8rem; max-width: 340px; margin-top: 1.5rem; }
+.file { text-align: center; }
+.file ol { list-style: none; }
+.file li { padding: 0.35rem; color: var(--gris); font-size: 1.1rem; }
+.file li:first-child { color: var(--accent); font-size: 1.6rem; font-weight: 700; font-family: "Poppins", Arial, sans-serif; }
+
+/* ----- FAQ ----- */
+.faq { display: flex; flex-direction: column; gap: 0.8rem; max-width: 800px; }
+.faq details { border: 1px solid var(--bordure); border-left: 6px solid var(--accent); border-radius: 10px; padding: 1rem 1.3rem; }
+.faq details[open] { background: var(--fond); }
+.faq summary { cursor: pointer; font-family: "Poppins", Arial, sans-serif; font-weight: 600; color: var(--titre); }
+.faq details p { margin-top: 0.7rem; }
+
+/* ----- Appeler un patient ----- */
+.deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.deux-colonnes .carte { display: flex; flex-direction: column; gap: 1rem; }
+.patient-suivant { font-family: "Poppins", Arial, sans-serif; font-size: 1.3rem; font-weight: 600; }
+.heure { color: var(--gris); }
+.liste-patients { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.liste-patients label {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 0.7rem 1rem; border: 1px solid var(--bordure-claire); border-radius: 8px; cursor: pointer;
+}
+.liste-patients label:hover { background: var(--fond); }
+.liste-patients input:checked + span { color: var(--accent); font-weight: 600; }
+.erreur { color: #B42318; font-weight: 600; margin-top: 1.5rem; }
+.resultat { margin-top: 1.5rem; }
+
+/* ----- Pied de page ----- */
+footer { background: var(--fond); border-top: 1px solid var(--bordure-claire); }
+footer .barre { font-size: 0.85rem; color: var(--gris); }
+footer ul { list-style: none; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+footer a { color: var(--gris); text-decoration: none; }
+footer a:hover { color: var(--accent); }
+
+@media (max-width: 760px) {
+  .accueil, .deux-colonnes { grid-template-columns: 1fr; }
+  .accueil h1 { font-size: 2rem; }
+  .barre { flex-direction: column; align-items: flex-start; }
+}
