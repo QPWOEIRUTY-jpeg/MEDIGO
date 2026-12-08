@@ -1,3 +1,10 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medigo – Historique des passages</title>
+  <style>
 /* ===== Medigo – charte blanc & bleu (fond principalement blanc) ===== */
 :root {
   --blanc: #FFFFFF;
@@ -183,3 +190,63 @@ textarea { min-height: 140px; resize: vertical; }
 .actions-ligne { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0; align-items: center; }
 .texte-legal { max-width: 800px; display: flex; flex-direction: column; gap: 1.2rem; }
 .espace { margin-top: 1.5rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="barre">
+      <a href="index.html" class="logo">medigo</a>
+      <nav aria-label="Menu principal">
+        <ul>
+                      <li><a href="salle-attente.html">Salle d'attente</a></li>
+                      <li><a href="appeler-patient.html">Appeler</a></li>
+                      <li><a href="documents-patient.html">Documents</a></li>
+                      <li><a href="historique-medecin.html" class="actif">Historique</a></li>
+                      <li><a href="chiffres.html">Chiffres</a></li>
+                  </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1>Historique des passages au cabinet</h1>
+    <p class="sous-titre">Dr Camille Martin</p>
+
+    <input type="search" id="recherche" placeholder="Rechercher un patient…" aria-label="Rechercher un patient">
+
+    <ul class="liste espace" id="liste">
+              <li class="carte ligne">
+          <div>
+            <strong>Camille Dupont</strong><br>
+            <span class="etiquette">20/10/2026</span>
+          </div>
+          <span class="badge">Terminée</span>
+        </li>
+              <li class="carte ligne">
+          <div>
+            <strong>Alex Moreau</strong><br>
+            <span class="etiquette">19/10/2026</span>
+          </div>
+          <span class="badge">Terminée</span>
+        </li>
+              <li class="carte ligne">
+          <div>
+            <strong>Léa Robert</strong><br>
+            <span class="etiquette">18/10/2026</span>
+          </div>
+          <span class="badge">Terminée</span>
+        </li>
+          </ul>
+  </main>
+
+  <footer>
+    <div class="barre">
+      <ul>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="cgu.html">Conditions générales d'utilisation</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+      <span>© 2026 Medigo</span>
+    </div>
+  </footer>
+  </body>
+</html>

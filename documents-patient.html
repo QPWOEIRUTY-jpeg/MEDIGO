@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medigo – Documents patient</title>
+  <style>
+/* ===== Medigo – charte blanc & bleu (fond principalement blanc) ===== */
+:root {
+  --blanc: #FFFFFF;
+  --fond: #F5F8FF;          /* blanc bleuté pour les sections */
+  --bleu-electrique: #2D5BE3; /* boutons, liens, accents */
+  --bleu-profond: #1D367F;  /* titres */
+  --bleu-nuit: #192F73;     /* texte principal */
+  --bleu-pale: #B8C9F7;     /* bordures */
+  --bleu-clair: #DCE7FF;    /* cartes, surbrillance */
+  --gris: #5A6A8C;          /* texte secondaire */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--blanc);
+  color: var(--bleu-nuit);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: var(--bleu-electrique); }
+
+:focus-visible { outline: 3px solid var(--bleu-electrique); outline-offset: 3px; }
+
+/* ----- En-tête ----- */
+header {
+  background: var(--blanc);
+  border-bottom: 1px solid var(--bleu-clair);
+}
+.barre {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--bleu-electrique);
+  text-decoration: none;
+}
+nav ul { list-style: none; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+nav a { color: var(--bleu-nuit); text-decoration: none; font-weight: bold; font-size: 0.95rem; }
+nav a:hover, nav a.actif { color: var(--bleu-electrique); border-bottom: 2px solid var(--bleu-electrique); }
+
+/* ----- Contenu ----- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+h1 { color: var(--bleu-profond); font-size: 2rem; margin-bottom: 0.4rem; }
+h2 { color: var(--bleu-profond); font-size: 1.2rem; margin-bottom: 0.4rem; }
+.sous-titre { color: var(--gris); margin-bottom: 2rem; }
+
+.carte {
+  background: var(--blanc);
+  border: 1px solid var(--bleu-pale);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 14px rgba(29, 54, 127, 0.08);
+}
+
+.bouton {
+  display: inline-block;
+  background: var(--bleu-electrique);
+  color: var(--blanc);
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.4rem;
+  font: bold 1rem Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.bouton:hover { background: var(--bleu-profond); }
+.bouton.secondaire { background: var(--blanc); color: var(--bleu-electrique); border: 2px solid var(--bleu-electrique); }
+.bouton.secondaire:hover { background: var(--bleu-clair); }
+
+.note { color: var(--gris); font-size: 0.9rem; margin-top: 1.5rem; }
+
+/* ----- Accueil (tablette) ----- */
+.accueil {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+.accueil h1 { font-size: 2.6rem; line-height: 1.2; }
+.accueil .actions { display: flex; flex-direction: column; gap: 0.8rem; max-width: 340px; margin-top: 2rem; }
+.file { background: var(--fond); text-align: center; }
+.file h2 { font-size: 1rem; }
+.file ol { list-style: none; }
+.file li { padding: 0.4rem; color: var(--gris); font-size: 1.1rem; }
+.file li:first-child { color: var(--bleu-electrique); font-size: 1.6rem; font-weight: bold; }
+
+/* ----- Appeler un patient ----- */
+.deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.deux-colonnes .carte { display: flex; flex-direction: column; gap: 1rem; }
+.patient-suivant { font-size: 1.3rem; font-weight: bold; }
+.liste-patients { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.liste-patients label {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--bleu-clair);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.liste-patients label:hover { background: var(--fond); }
+.liste-patients input:checked + span { color: var(--bleu-electrique); font-weight: bold; }
+.heure { color: var(--gris); }
+.badge {
+  display: inline-block;
+  background: var(--bleu-clair);
+  color: var(--bleu-profond);
+  border-radius: 20px;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+.message { display: none; margin-top: 1.5rem; background: var(--bleu-clair); }
+.message.visible { display: block; }
+
+/* ----- FAQ ----- */
+.faq { display: flex; flex-direction: column; gap: 0.8rem; max-width: 800px; }
+.faq details { background: var(--blanc); border: 1px solid var(--bleu-pale); border-radius: 10px; padding: 1rem 1.3rem; }
+.faq details[open] { background: var(--fond); }
+.faq summary { cursor: pointer; font-weight: bold; color: var(--bleu-profond); }
+.faq details p { margin-top: 0.7rem; }
+
+/* ----- Pied de page ----- */
+footer { background: var(--fond); border-top: 1px solid var(--bleu-clair); }
+footer .barre { font-size: 0.85rem; color: var(--gris); }
+footer ul { list-style: none; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+footer a { color: var(--gris); text-decoration: none; }
+footer a:hover { color: var(--bleu-electrique); }
+
+/* ----- Responsive ----- */
+@media (max-width: 760px) {
+  .accueil, .deux-colonnes { grid-template-columns: 1fr; }
+  .accueil h1 { font-size: 2rem; }
+  .barre { flex-direction: column; align-items: flex-start; }
+}
+
+/* ----- Formulaires ----- */
+form.carte { max-width: 520px; display: flex; flex-direction: column; gap: 1rem; }
+label.champ { display: flex; flex-direction: column; gap: 0.3rem; font-weight: bold; font-size: 0.9rem; color: var(--bleu-profond); }
+input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="file"], select, textarea {
+  font: 1rem Arial, sans-serif;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--bleu-pale);
+  border-radius: 8px;
+  background: var(--blanc);
+  color: var(--bleu-nuit);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--bleu-electrique); outline: none; box-shadow: 0 0 0 3px var(--bleu-clair); }
+textarea { min-height: 140px; resize: vertical; }
+.erreur { color: #C62828; font-weight: bold; }
+
+/* ----- Grilles de cartes ----- */
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+.chiffre { font-size: 2.2rem; font-weight: bold; color: var(--bleu-electrique); }
+.etiquette { color: var(--gris); font-size: 0.9rem; }
+.medecin input { position: absolute; opacity: 0; }
+.medecin label { display: block; cursor: pointer; height: 100%; }
+.medecin input:checked + label .carte, .medecin label:hover .carte { border-color: var(--bleu-electrique); background: var(--fond); }
+.medecin input:focus-visible + label .carte { outline: 3px solid var(--bleu-electrique); }
+.medecin .carte { height: 100%; }
+
+/* ----- Listes (documents, historique) ----- */
+.liste { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+.ligne { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.ligne strong { color: var(--bleu-profond); }
+.actions-ligne { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0; align-items: center; }
+.texte-legal { max-width: 800px; display: flex; flex-direction: column; gap: 1.2rem; }
+.espace { margin-top: 1.5rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="barre">
+      <a href="index.html" class="logo">medigo</a>
+      <nav aria-label="Menu principal">
+        <ul>
+                      <li><a href="salle-attente.html">Salle d'attente</a></li>
+                      <li><a href="appeler-patient.html">Appeler</a></li>
+                      <li><a href="documents-patient.html" class="actif">Documents</a></li>
+                      <li><a href="historique-medecin.html">Historique</a></li>
+                      <li><a href="chiffres.html">Chiffres</a></li>
+                  </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1>Documents patient</h1>
+    <p class="sous-titre">Camille Dupont · en consultation</p>
+
+    <section class="deux-colonnes">
+      <div class="carte">
+        <h2>Documents fournis</h2>
+        <ul class="liste">
+                      <li class="ligne">
+              <span>Ordonnance <span class="etiquette">· 20/10/2026</span></span>
+              <a href="#">Ouvrir</a>
+            </li>
+                      <li class="ligne">
+              <span>Résultats d&#039;analyse <span class="etiquette">· 12/09/2026</span></span>
+              <a href="#">Ouvrir</a>
+            </li>
+                  </ul>
+        <form action="#">
+          <button type="submit" class="bouton secondaire">Terminer la consultation</button>
+        </form>
+      </div>
+
+      <form class="carte" action="#">
+        <h2>Envoyer un document</h2>
+        <label class="champ">Patient destinataire
+          <input type="text" name="patient" value="Camille Dupont" readonly>
+        </label>
+        <label class="champ">Titre du document
+          <input type="text" name="titre" placeholder="Ex. Ordonnance" required>
+        </label>
+        <label class="champ">Fichier (PDF, JPEG ou PNG)
+          <input type="file" name="fichier" accept=".pdf,.jpg,.jpeg,.png" required>
+        </label>
+        <button type="submit" class="bouton">Déposer le document</button>
+        <p class="etiquette">Envoi réservé aux patients avec compte.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="barre">
+      <ul>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="cgu.html">Conditions générales d'utilisation</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+      <span>© 2026 Medigo</span>
+    </div>
+  </footer>
+  </body>
+</html>
