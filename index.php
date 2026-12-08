@@ -1,10 +1,13 @@
 <?php
-include "php/data.php";
+// Page d'accueil de la tablette
+include "php/data.php";     // donnees ($file)
+
 $titre = "Accueil";
 $page = "index.php";
-include "php/header.php";
+include "php/header.php";   // haut de page + menu
 ?>
         <section class="accueil">
+            <!-- colonne de gauche : titre et boutons -->
             <div>
                 <h1>Votre arrivée au cabinet,<br>en toute simplicité</h1>
                 <p class="sous-titre">Signalez votre présence en quelques secondes, puis installez-vous en salle d'attente.</p>
@@ -15,16 +18,20 @@ include "php/header.php";
                 </div>
             </div>
 
-            <!-- file d'attente : on affiche que les prenoms -->
+            <!-- colonne de droite : file d'attente, on affiche seulement les prenoms -->
             <aside class="carte file">
                 <h2>File d'attente</h2>
                 <ol>
-                    <?php foreach ($file as $patient) { ?>
-                        <li><?php echo htmlspecialchars($patient["prenom"]); ?></li>
-                    <?php } ?>
+                    <?php
+                    // une ligne <li> pour chaque patient de $file
+                    // htmlspecialchars evite qu'un nom casse le HTML
+                    foreach ($file as $patient) {
+                        echo "<li>" . htmlspecialchars($patient["prenom"]) . "</li>";
+                    }
+                    ?>
                 </ol>
             </aside>
         </section>
 
         <p class="note">Pour protéger vos informations, seuls les prénoms s'affichent. La tablette vous déconnecte après 1 minute sans activité.</p>
-<?php include "php/footer.php"; ?>
+<?php include "php/footer.php"; // bas de page ?>

@@ -1,13 +1,18 @@
 <?php
-// donnees de test (pas encore de bdd)
+// Donnees de test, en attendant la base de donnees.
+// Ce fichier est inclus dans les pages avec include "php/data.php";
+
 $medecin = "Dr Camille Martin";
 
+// file d'attente : un tableau de patients
+// chaque patient est lui-meme un tableau (prenom, nom, heure d'arrivee)
 $file = array(
     array("prenom" => "Alex", "nom" => "Moreau", "arrivee" => "10:10"),
     array("prenom" => "Léa", "nom" => "Robert", "arrivee" => "10:15"),
     array("prenom" => "Sam", "nom" => "Petit", "arrivee" => "10:21")
 );
 
+// questions de la FAQ : question => reponse
 $faq = array(
     "À quoi sert Medigo ?" => "Medigo vous permet de signaler votre arrivée au cabinet sur la tablette de l'entrée. Vous êtes ajouté à la file d'attente de votre médecin, sans passer au comptoir.",
     "Dois-je obligatoirement créer un compte ?" => "Non. Votre nom et votre prénom suffisent pour signaler votre arrivée. Avec un compte vous pouvez aussi recevoir et ajouter vos documents, et voir l'historique de vos passages.",
