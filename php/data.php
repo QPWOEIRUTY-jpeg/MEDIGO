@@ -4,13 +4,20 @@
 
 $medecin = "Dr Camille Martin";
 
-// file d'attente : un tableau de patients
-// chaque patient est lui-meme un tableau (prenom, nom, heure d'arrivee)
-$file = array(
-    array("prenom" => "Alex", "nom" => "Moreau", "arrivee" => "10:10"),
-    array("prenom" => "Léa", "nom" => "Robert", "arrivee" => "10:15"),
-    array("prenom" => "Sam", "nom" => "Petit", "arrivee" => "10:21")
-);
+date_default_timezone_set("Europe/Paris");
+
+// file d'attente : elle est enregistree dans data/file-attente.json
+// (comme ca, quand le medecin appelle un patient, ca reste enregistre)
+$fichier_file = __DIR__ . "/../data/file-attente.json";
+$tous_les_patients = json_decode(file_get_contents($fichier_file), true);
+
+// on garde seulement les patients encore en attente, dans l'ordre d'arrivee
+$file = array();
+foreach ($tous_les_patients as $patient) {
+    if ($patient["statut"] == "en attente") {
+        $file[] = $patient;
+    }
+}
 
 // questions de la FAQ : question => reponse
 $faq = array(

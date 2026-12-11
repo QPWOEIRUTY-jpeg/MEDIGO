@@ -1,0 +1,68 @@
+/* styles de la page Appeler un patient */
+
+/* pastille verte "C'est votre tour" */
+.tour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #E8F3E8;
+  color: #3E7B3E;
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  font-weight: 500;
+}
+
+/* 2 colonnes de meme largeur */
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.deux-colonnes .carte {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.patient-suivant {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.heure { color: #5B6B7F; }
+.liste-patients {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.liste-patients label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid #D9E1EA;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.liste-patients label:hover { background: #F7F9FC; }
+.liste-patients input:checked + span {
+  color: #0B3C5D;
+  font-weight: 600;
+}
+.erreur {
+  color: #B42318;
+  font-weight: 600;
+  margin-top: 1.5rem;
+}
+.resultat { margin-top: 1.5rem; }
+
+/* message quand la file est vide */
+.vide {
+  max-width: 600px;
+}
+
+/* bouton pour remettre la file a zero, un peu a l'ecart */
+.reset {
+  margin-top: 2rem;
+}

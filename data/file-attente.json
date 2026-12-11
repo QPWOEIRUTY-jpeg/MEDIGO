@@ -1,0 +1,5 @@
+[
+    {"prenom": "Alex", "nom": "Moreau", "arrivee": "10:10", "statut": "en attente"},
+    {"prenom": "Léa", "nom": "Robert", "arrivee": "10:15", "statut": "en attente"},
+    {"prenom": "Sam", "nom": "Petit", "arrivee": "10:21", "statut": "en attente"}
+]
