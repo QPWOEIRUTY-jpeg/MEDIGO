@@ -4,6 +4,7 @@ include "php/data.php";
 
 $titre = "Questions fréquentes";
 $page = "faq.php";
+$css = "faq.css";
 include "php/header.php";
 ?>
         <h1>Questions fréquentes</h1>

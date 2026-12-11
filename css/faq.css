@@ -1,0 +1,22 @@
+/* styles de la page FAQ */
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 800px;
+}
+.faq details {
+  border: 1px solid #6B7A99;
+  border-left: 6px solid #0B3C5D;
+  border-radius: 10px;
+  padding: 1rem 1.3rem;
+}
+.faq details[open] { background: #F7F9FC; }
+.faq summary {
+  cursor: pointer;
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 600;
+  color: #1B3A57;
+}
+.faq details p { margin-top: 0.7rem; }
