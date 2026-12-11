@@ -1,4 +1,6 @@
-/* Feuille de style de Medigo
+/* Styles communs a toutes les pages de Medigo
+   (chaque page a aussi son propre fichier dans css/)
+
    Couleurs utilisees :
    #0B3C5D = bleu fonce (boutons, bandeaux, liens)
    #072A42 = bleu encore plus fonce (quand on survole un bouton)
@@ -180,103 +182,6 @@ main {
   font-size: 0.85rem;
   font-weight: 600;
 }
-
-/* page accueil */
-/* 2 colonnes : texte a gauche (2 parts), file d'attente a droite (1 part) */
-.accueil {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 2rem;
-  align-items: start;
-}
-.actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  max-width: 340px;
-  margin-top: 1.5rem;
-}
-.file { text-align: center; }
-.file ol { list-style: none; }
-.file li {
-  padding: 0.35rem;
-  color: #5B6B7F;
-  font-size: 1.1rem;
-}
-.file li:first-child {
-  color: #0B3C5D;
-  font-size: 1.6rem;
-  font-weight: 700;
-  font-family: "Poppins", Arial, sans-serif;
-}
-
-/* faq */
-.faq {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  max-width: 800px;
-}
-.faq details {
-  border: 1px solid #6B7A99;
-  border-left: 6px solid #0B3C5D;
-  border-radius: 10px;
-  padding: 1rem 1.3rem;
-}
-.faq details[open] { background: #F7F9FC; }
-.faq summary {
-  cursor: pointer;
-  font-family: "Poppins", Arial, sans-serif;
-  font-weight: 600;
-  color: #1B3A57;
-}
-.faq details p { margin-top: 0.7rem; }
-
-/* page appeler */
-/* 2 colonnes de meme largeur */
-.deux-colonnes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-}
-.deux-colonnes .carte {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-.patient-suivant {
-  font-family: "Poppins", Arial, sans-serif;
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-.heure { color: #5B6B7F; }
-.liste-patients {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.liste-patients label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.7rem 1rem;
-  border: 1px solid #D9E1EA;
-  border-radius: 8px;
-  cursor: pointer;
-}
-.liste-patients label:hover { background: #F7F9FC; }
-.liste-patients input:checked + span {
-  color: #0B3C5D;
-  font-weight: 600;
-}
-.erreur {
-  color: #B42318;
-  font-weight: 600;
-  margin-top: 1.5rem;
-}
-.resultat { margin-top: 1.5rem; }
 
 /* footer : 40px, en bas, meme couleur que le fond, sans bordure */
 footer {
