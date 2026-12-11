@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Medigo</title>
+    <style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #2860d9, #102d83);
+    color: white;
+}
+
+nav {
+    background: #10266e;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+nav a { color: white; text-decoration: none; margin: 10px; }
+nav a.actif { text-decoration: underline; text-underline-offset: 6px; }
+.logo { font-size: 25px; font-weight: bold; }
+
+.container { max-width: 1000px; margin: 60px auto; padding: 30px; }
+h1 { font-size: 36px; }
+
+.formulaire {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 40px;
+}
+label { display: block; margin-bottom: 12px; font-size: 13px; font-weight: bold; }
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-bottom: 1px solid white;
+    background: transparent;
+    color: white;
+    font-size: 16px;
+    font-family: inherit;
+}
+textarea { resize: vertical; }
+input:focus, textarea:focus { outline: none; border-bottom: 2px solid white; }
+input::placeholder, textarea::placeholder { color: #dce5ff; }
+
+button {
+    margin-top: 40px;
+    padding: 15px 25px;
+    background: transparent;
+    color: white;
+    border: none;
+    border-bottom: 2px solid white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+footer { padding: 25px 5%; font-size: 13px; }
+footer a { color: white; text-decoration: none; }
+
+@media (max-width: 600px) {
+    .formulaire { grid-template-columns: 1fr; }
+    nav { flex-wrap: wrap; }
+    .container { margin: 30px auto; padding: 20px; }
+}
+
+.liste { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 16px; }
+.carte { background: rgba(255, 255, 255, .12); padding: 18px 22px; display: flex; flex-direction: column; gap: 6px; }
+.carte strong { font-size: 18px; }
+.carte span { font-size: 13px; color: #dce5ff; }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">medigo</div>
+    <div>
+        <a href="index.html">Accueil</a>
+        <a href="documents.html">Documents</a>
+        <a href="historique.html">Historique</a>
+        <a href="contact.html" class="actif" aria-current="page">Contact</a>
+    </div>
+    <a href="profil.html">Paramètres</a>
+</nav>
+
+<div class="container">
+
+    <h1>Contact</h1>
+    <p>Une question ? Écrivez-nous.</p>
+
+    <form class="formulaire" action="#" method="post">
+        <div>
+            <label for="nom">NOM</label>
+            <input type="text" id="nom" name="nom" placeholder="Votre nom">
+        </div>
+        <div>
+            <label for="email">E-MAIL</label>
+            <input type="email" id="email" name="email" placeholder="Votre e-mail">
+        </div>
+        <div style="grid-column: 1 / -1;">
+            <label for="message">MESSAGE</label>
+            <textarea id="message" name="message" rows="6" placeholder="Votre message"></textarea>
+        </div>
+        <div>
+            <button type="submit">ENVOYER ↗</button>
+        </div>
+    </form>
+
+</div>
+
+<footer>
+    <a href="faq.html">FAQ</a> ·
+    <a href="cgu.html">Conditions générales d'utilisation</a> ·
+    <a href="mentions.html">Mentions légales</a>
+</footer>
+    
+</body>
+</html>
