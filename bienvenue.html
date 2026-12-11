@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!-- Indique au navigateur que le document utilise HTML5. -->
+
+<html lang="fr">
+<!-- Indique le début du document et définit sa langue : le français. -->
+
+    <head>
+    <!-- Contient les informations non visibles de la page. -->
+
+        <meta charset="UTF-8">
+        <!-- Permet d'afficher correctement les accents et caractères spéciaux. -->
+
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- Permet d'adapter la page à la taille de l'écran. -->
+
+        <title>Medigo - Bienvenue</title>
+        <!-- Définit le titre affiché dans l'onglet du navigateur. -->
+
+        <link rel="stylesheet" href="../css/style.css">
+        <!-- Relie le fichier HTML au fichier CSS externe. -->
+        <!-- ../ permet de remonter dans le dossier parent. -->
+
+    </head>
+    <!-- Ferme la partie contenant les métadonnées. -->
+
+
+    <body>
+    <!-- Contient tous les éléments visibles de la page. -->
+
+
+        <header>
+        <!-- Définit l'en-tête du site. -->
+
+            <a href="bienvenue.html" class="logo">medigo</a>
+            <!-- Affiche le nom du site et crée un lien vers la page de bienvenue. -->
+            <!-- class permet de personnaliser son apparence en CSS. -->
+
+            <nav aria-label="Navigation principale">
+            <!-- Définit le menu de navigation principal. -->
+            <!-- aria-label permet de nommer le menu pour les lecteurs d'écran. -->
+
+                <ul>
+                <!-- Crée une liste non ordonnée. -->
+
+                    <li>
+                    <!-- Crée le premier élément de la liste. -->
+
+                        <a href="bienvenue.html" aria-current="page">Accueil</a>
+                        <!-- Crée un lien vers la page de bienvenue. -->
+                        <!-- aria-current indique qu'il s'agit de la page actuelle. -->
+
+                    </li>
+                    <!-- Ferme le premier élément de la liste. -->
+
+                    <li>
+                    <!-- Crée le deuxième élément de la liste. -->
+
+                        <a href="contact.html">Contact</a>
+                        <!-- Crée un lien vers la page de contact. -->
+
+                    </li>
+                    <!-- Ferme le deuxième élément de la liste. -->
+
+                </ul>
+                <!-- Ferme la liste. -->
+
+            </nav>
+            <!-- Ferme le menu de navigation. -->
+
+            <a href="parametres.html" class="parametres">Paramètres</a>
+            <!-- Crée un lien vers la page des paramètres. -->
+
+        </header>
+        <!-- Ferme l'en-tête du site. -->
+
+
+        <main>
+        <!-- Contient le contenu principal de la page. -->
+
+            <h1>Bienvenue au cabinet</h1>
+            <!-- Définit le titre principal de la page. -->
+
+            <p>Comment souhaitez-vous vous identifier ?</p>
+            <!-- Crée un paragraphe sous le titre principal. -->
+
+
+            <section class="identification">
+            <!-- Regroupe les trois possibilités d'identification. -->
+            <!-- La classe permettra de personnaliser cette section en CSS. -->
+
+
+                <article class="carte-identification">
+                <!-- Crée la première carte d'identification. -->
+
+                    <h2>
+                    <!-- Définit le titre de la première carte. -->
+
+                        <a href="connexion.html">J’ai un compte ↗</a>
+                        <!-- Crée un lien vers la page de connexion. -->
+
+                    </h2>
+                    <!-- Ferme le titre de la première carte. -->
+
+                    <p>Connexion avec un e-mail ou numéro de téléphone.</p>
+                    <!-- Affiche un texte informatif non cliquable. -->
+
+                </article>
+                <!-- Ferme la première carte. -->
+
+
+                <article class="carte-identification">
+                <!-- Crée la deuxième carte d'identification. -->
+
+                    <h2>
+                    <!-- Définit le titre de la deuxième carte. -->
+
+                        <a href="invite.html">Continuer en tant qu’invité ↗</a>
+                        <!-- Crée un lien vers la page d'identification en tant qu'invité. -->
+
+                    </h2>
+                    <!-- Ferme le titre de la deuxième carte. -->
+
+                    <p>Entrez votre nom et prénom uniquement.</p>
+                    <!-- Affiche un texte informatif non cliquable. -->
+
+                </article>
+                <!-- Ferme la deuxième carte. -->
+
+
+                <article class="carte-identification">
+                <!-- Crée la troisième carte d'identification. -->
+
+                    <h2>
+                    <!-- Définit le titre de la troisième carte. -->
+
+                        <a href="inscription.html">Créer un compte ↗</a>
+                        <!-- Crée un lien vers la page de création de compte. -->
+
+                    </h2>
+                    <!-- Ferme le titre de la troisième carte. -->
+
+                    <p>Créez un compte pour accéder à vos documents.</p>
+                    <!-- Affiche un texte informatif non cliquable. -->
+
+                </article>
+                <!-- Ferme la troisième carte. -->
+
+
+            </section>
+            <!-- Ferme la section des modes d'identification. -->
+
+        </main>
+        <!-- Ferme le contenu principal de la page. -->
+
+
+        <footer>
+<!-- Définit le pied de page. -->
+
+    <nav aria-label="Navigation de pied de page">
+    <!-- Définit le menu de navigation du footer. -->
+
+        <ul>
+        <!-- Crée une liste non ordonnée. -->
+
+            <li>
+                <a href="faq.html">FAQ</a>
+                <!-- Crée un lien vers la FAQ. -->
+            </li>
+
+            <li class="separateur">·</li>
+            <!-- Ajoute un point de séparation non cliquable. -->
+
+            <li>
+                <a href="cgu.html">Conditions générales d'utilisation</a>
+                <!-- Crée un lien vers les CGU. -->
+            </li>
+
+            <li class="separateur">·</li>
+            <!-- Ajoute un deuxième point de séparation. -->
+
+            <li>
+                <a href="mentions-legales.html">Mentions légales</a>
+                <!-- Crée un lien vers les mentions légales. -->
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <p>Accueil</p>
+    <!-- Affiche le nom de la page sans créer de lien. -->
+
+</footer>
+
+
+    </body>
+    <!-- Ferme le contenu visible du document. -->
+
+</html>
+<!-- Indique la fin du document HTML. -->

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!-- Indique au navigateur que le document utilise HTML5. -->
+
+<html lang="fr">
+<!-- Indique le début du document et définit sa langue. -->
+
+    <head>
+    <!-- Contient les informations non visibles de la page. -->
+
+        <meta charset="UTF-8">
+        <!-- Permet d'afficher correctement les accents. -->
+
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- Permet d'adapter la page à la taille de l'écran. -->
+
+        <title>Medigo - Confirmation</title>
+        <!-- Définit le titre affiché dans l'onglet du navigateur. -->
+
+        <link rel="stylesheet" href="../css/style.css">
+        <!-- Relie la page au fichier CSS externe. -->
+
+    </head>
+    <!-- Ferme la partie contenant les métadonnées. -->
+
+
+    <body>
+    <!-- Contient tous les éléments visibles de la page. -->
+
+
+        <header>
+        <!-- Définit l'en-tête du site. -->
+
+            <a href="bienvenue.html" class="logo">medigo</a>
+            <!-- Affiche le nom du site et permet de revenir à l'accueil. -->
+
+            <nav aria-label="Navigation principale">
+            <!-- Définit le menu de navigation principal. -->
+
+                <ul>
+                <!-- Crée une liste non ordonnée pour les liens du menu. -->
+
+                    <li>
+                    <!-- Crée le premier élément du menu. -->
+
+                        <a href="bienvenue.html">Accueil</a>
+                        <!-- Crée un lien vers la page de bienvenue. -->
+
+                    </li>
+                    <!-- Ferme le premier élément. -->
+
+                    <li>
+                    <!-- Crée le deuxième élément du menu. -->
+
+                        <a href="documents.html">Documents</a>
+                        <!-- Crée un lien vers la page des documents. -->
+
+                    </li>
+                    <!-- Ferme le deuxième élément. -->
+
+                    <li>
+                    <!-- Crée le troisième élément du menu. -->
+
+                        <a href="historique.html">Historique</a>
+                        <!-- Crée un lien vers l'historique du patient. -->
+
+                    </li>
+                    <!-- Ferme le troisième élément. -->
+
+                    <li>
+                    <!-- Crée le quatrième élément du menu. -->
+
+                        <a href="contact.html">Contact</a>
+                        <!-- Crée un lien vers la page de contact. -->
+
+                    </li>
+                    <!-- Ferme le quatrième élément. -->
+
+                </ul>
+                <!-- Ferme la liste des liens. -->
+
+            </nav>
+            <!-- Ferme le menu de navigation. -->
+
+            <a href="parametres.html" class="parametres">Paramètres</a>
+            <!-- Crée un lien vers la page des paramètres. -->
+
+        </header>
+        <!-- Ferme l'en-tête du site. -->
+
+
+        <main>
+        <!-- Contient le contenu principal de la page. -->
+
+            <h1>Votre présence est confirmée</h1>
+            <!-- Définit le titre principal de la page. -->
+
+            <p>
+            <!-- Crée le paragraphe de confirmation. -->
+
+                Merci, <span id="prenom-patient">Lucie</span>.
+                <!-- span permet d'isoler le prénom dans le texte. -->
+                <!-- id identifie de manière unique le prénom du patient. -->
+                <!-- Lucie est une valeur provisoire qui deviendra dynamique. -->
+
+                Vous êtes dans la file d’attente.
+
+            </p>
+            <!-- Ferme le paragraphe de confirmation. -->
+
+
+            <section class="informations-attente">
+            <!-- Regroupe les trois informations relatives à l'attente. -->
+
+
+                <article class="carte-attente">
+                <!-- Crée la première carte d'information. -->
+
+                    <h2>Votre position</h2>
+                    <!-- Définit le titre de la première carte. -->
+
+                    <p id="position-patient" class="valeur-attente">3e</p>
+                    <!-- Affiche la position provisoire du patient. -->
+                    <!-- id identifie cette donnée dynamique. -->
+                    <!-- class permettra de modifier son apparence en CSS. -->
+                    <!-- La position sera calculée ultérieurement par le modèle. -->
+
+                </article>
+                <!-- Ferme la première carte. -->
+
+
+                <article class="carte-attente">
+                <!-- Crée la deuxième carte d'information. -->
+
+                    <h2>Attente estimée</h2>
+                    <!-- Définit le titre de la deuxième carte. -->
+
+                    <p id="temps-attente" class="valeur-attente">30 min</p>
+                    <!-- Affiche le temps d'attente provisoire. -->
+                    <!-- id identifie cette donnée dynamique. -->
+                    <!-- Le temps dépendra des paramètres du médecin. -->
+
+                </article>
+                <!-- Ferme la deuxième carte. -->
+
+
+                <article class="carte-attente">
+                <!-- Crée la troisième carte d'information. -->
+
+                    <h2>Salle où patienter</h2>
+                    <!-- Définit le titre de la troisième carte. -->
+
+                    <p id="salle-attente" class="valeur-attente">Salle B</p>
+                    <!-- Affiche la salle d'attente provisoire. -->
+                    <!-- id identifie cette donnée dynamique. -->
+                    <!-- La salle sera récupérée dans la base de données. -->
+
+                </article>
+                <!-- Ferme la troisième carte. -->
+
+
+            </section>
+            <!-- Ferme la section des informations d'attente. -->
+
+
+            <p class="information-confidentialite">
+            <!-- Crée un paragraphe d'information pour le patient. -->
+
+                Après 20 secondes d’inactivité, vous serez automatiquement redirigé vers la page d’affichage de la file d’attente.
+
+            </p>
+            <!-- Ferme le paragraphe d'information. -->
+            <!-- Le retour automatique sera implémenté ultérieurement. -->
+
+
+        </main>
+        <!-- Ferme le contenu principal de la page. -->
+
+
+        <footer>
+<!-- Définit le pied de page. -->
+
+    <nav aria-label="Navigation de pied de page">
+    <!-- Définit le menu de navigation du footer. -->
+
+        <ul>
+        <!-- Crée une liste non ordonnée. -->
+
+            <li>
+                <a href="faq.html">FAQ</a>
+                <!-- Crée un lien vers la FAQ. -->
+            </li>
+
+            <li class="separateur">·</li>
+            <!-- Ajoute un point de séparation non cliquable. -->
+
+            <li>
+                <a href="cgu.html">Conditions générales d'utilisation</a>
+                <!-- Crée un lien vers les CGU. -->
+            </li>
+
+            <li class="separateur">·</li>
+            <!-- Ajoute un deuxième point de séparation. -->
+
+            <li>
+                <a href="mentions-legales.html">Mentions légales</a>
+                <!-- Crée un lien vers les mentions légales. -->
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <p>Confirmation</p>
+    <!-- Affiche le nom de la page sans créer de lien. -->
+
+</footer>
+
+
+    </body>
+    <!-- Ferme le contenu visible de la page. -->
+
+</html>
+<!-- Indique la fin du document HTML. -->

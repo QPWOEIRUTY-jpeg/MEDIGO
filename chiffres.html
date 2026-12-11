@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!-- Indique que le document utilise HTML5 -->
+
+<html lang="fr">
+<!-- Indique que la page est rédigée en français -->
+
+<head>
+    <!-- Contient les informations générales de la page -->
+
+    <meta charset="UTF-8">
+    <!-- Permet d'afficher correctement les accents -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Permet d'adapter la page à la taille de l'écran -->
+
+    <title>Medigo - Chiffres de la journée</title>
+    <!-- Définit le titre affiché dans l'onglet du navigateur -->
+
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Relie la page HTML au fichier CSS externe -->
+
+</head>
+<!-- Fin des informations générales -->
+
+<body>
+<!-- Début du contenu visible de la page -->
+
+    <header>
+        <!-- En-tête de la page -->
+
+        <a href="bienvenue.html" class="logo">medigo</a>
+        <!-- Logo permettant de revenir à la page de bienvenue -->
+
+        <nav aria-label="Navigation principale">
+            <!-- Menu principal de navigation -->
+
+            <ul>
+                <!-- Liste des liens de navigation -->
+
+                <li>
+                    <!-- Premier élément du menu -->
+
+                    <a href="salle-attente.html">Salle d’attente</a>
+                    <!-- Lien vers la salle d'attente -->
+
+                </li>
+                <!-- Fin du premier élément -->
+
+                <li>
+                    <!-- Deuxième élément du menu -->
+
+                    <a href="documents.html">Documents</a>
+                    <!-- Lien vers la page des documents -->
+
+                </li>
+                <!-- Fin du deuxième élément -->
+
+                <li>
+                    <!-- Troisième élément du menu -->
+
+                    <a href="historique.html">Historique</a>
+                    <!-- Lien vers la page de l'historique -->
+
+                </li>
+                <!-- Fin du troisième élément -->
+
+                <li>
+                    <!-- Quatrième élément du menu -->
+
+                    <a href="chiffres.html" aria-current="page">Chiffres</a>
+                    <!-- Lien vers la page actuellement consultée -->
+
+                </li>
+                <!-- Fin du quatrième élément -->
+
+            </ul>
+            <!-- Fin de la liste des liens -->
+
+        </nav>
+        <!-- Fin du menu principal -->
+
+        <a href="parametres.html" class="parametres">Paramètres</a>
+        <!-- Lien vers les paramètres -->
+
+    </header>
+    <!-- Fin de l'en-tête -->
+
+
+    <main>
+        <!-- Contenu principal de la page -->
+
+        <h1>Chiffres de la journée</h1>
+        <!-- Titre principal de la page -->
+
+        <section class="indicateurs-journee">
+            <!-- Regroupe les trois indicateurs de la journée -->
+
+            <article class="carte-indicateur">
+                <!-- Première carte : nombre de patients arrivés -->
+
+                <h2>Patients arrivés</h2>
+                <!-- Titre du premier indicateur -->
+
+                <p id="patients-arrives" class="valeur-indicateur">12</p>
+                <!-- Valeur provisoire qui sera récupérée depuis la base de données -->
+
+            </article>
+            <!-- Fin de la première carte -->
+
+
+            <article class="carte-indicateur">
+                <!-- Deuxième carte : temps d'attente moyen -->
+
+                <h2>Attente moyenne</h2>
+                <!-- Titre du deuxième indicateur -->
+
+                <p id="attente-moyenne" class="valeur-indicateur">3 min</p>
+                <!-- Valeur provisoire qui sera calculée à partir des temps d'attente réels -->
+
+            </article>
+            <!-- Fin de la deuxième carte -->
+
+
+            <article class="carte-indicateur">
+                <!-- Troisième carte : consultations terminées -->
+
+                <h2>Consultations terminées</h2>
+                <!-- Titre du troisième indicateur -->
+
+                <p id="consultations-terminees" class="valeur-indicateur">8</p>
+                <!-- Valeur provisoire qui sera récupérée depuis la base de données -->
+
+            </article>
+            <!-- Fin de la troisième carte -->
+
+        </section>
+        <!-- Fin de la section des indicateurs -->
+
+
+        <p class="information-calcul">
+            Le temps d’attente estimé est calculé à partir du nombre de patients en attente et de la durée de consultation définie par défaut par l’administrateur. Cette durée peut être ajustée par le médecin au cours de la journée en fonction du temps nécessaire à chaque consultation.
+        </p>
+        <!-- Explique la méthode de calcul du temps d'attente estimé -->
+
+    </main>
+    <!-- Fin du contenu principal -->
+
+
+    <footer>
+<!-- Définit le pied de page. -->
+
+    <nav aria-label="Navigation de pied de page">
+    <!-- Définit le menu de navigation du footer. -->
+
+        <ul>
+        <!-- Crée une liste non ordonnée. -->
+
+            <li>
+                <a href="faq.html">FAQ</a>
+                <!-- Crée un lien vers la FAQ. -->
+            </li>
+
+            <li class="separateur">·</li>
+            <!-- Ajoute un point de séparation non cliquable. -->
+
+            <li>
+                <a href="cgu.html">Conditions générales d'utilisation</a>
+                <!-- Crée un lien vers les CGU. -->
+            </li>
+
+            <li class="separateur">·</li>
+            <!-- Ajoute un deuxième point de séparation non cliquable. -->
+
+            <li>
+                <a href="mentions-legales.html">Mentions légales</a>
+                <!-- Crée un lien vers les mentions légales. -->
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <p>Chiffres du jour</p>
+    <!-- Affiche le nom de la page sans créer de lien. -->
+
+</footer>
+
+</body>
+<!-- Fin du contenu visible -->
+
+</html>
+<!-- Fin du document HTML -->
