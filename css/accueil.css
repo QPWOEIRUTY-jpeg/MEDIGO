@@ -1,0 +1,29 @@
+/* styles de la page d'accueil */
+
+/* 2 colonnes : texte a gauche (2 parts), file d'attente a droite (1 part) */
+.accueil {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 340px;
+  margin-top: 1.5rem;
+}
+.file { text-align: center; }
+.file ol { list-style: none; }
+.file li {
+  padding: 0.35rem;
+  color: #5B6B7F;
+  font-size: 1.1rem;
+}
+.file li:first-child {
+  color: #0B3C5D;
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-family: "Poppins", Arial, sans-serif;
+}

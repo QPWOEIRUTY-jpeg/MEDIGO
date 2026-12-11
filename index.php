@@ -4,6 +4,7 @@ include "php/data.php";     // donnees ($file)
 
 $titre = "Accueil";
 $page = "index.php";
+$css = "accueil.css";
 include "php/header.php";   // haut de page + menu
 ?>
         <section class="accueil">

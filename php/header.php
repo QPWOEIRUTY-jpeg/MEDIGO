@@ -4,6 +4,7 @@
 //   $titre -> le titre de l'onglet (et le nom de la page dans le footer)
 //   $page  -> le nom du fichier, pour marquer le bon lien du menu
 //   $role  -> "medecin" pour le menu medecin (sinon menu patient)
+//   $css   -> (optionnel) le fichier CSS propre a la page, ex : "accueil.css"
 
 if (!isset($role)) {
     $role = "patient";
@@ -35,6 +36,9 @@ if ($role == "medecin") {
     <!-- polices Poppins (titres) et Inter (texte) depuis Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <?php if (isset($css)) { ?>
+        <link rel="stylesheet" href="css/<?php echo $css; ?>">
+    <?php } ?>
 </head>
 <body>
     <header>
