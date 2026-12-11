@@ -1,0 +1,692 @@
+/* ========================================= */
+/* 1. STYLE GENERAL DE LA PAGE               */
+/* ========================================= */
+
+body {
+
+    margin: 0;
+    /* Supprime les marges extérieures du navigateur. */
+
+    font-family: "Inter", Arial, sans-serif;
+    /* Définit Inter comme police principale du texte. */
+
+    color: #19296B;
+    /* Définit la couleur bleu foncé du texte. */
+
+    background-color: #FFFFFF;
+    /* Définit un fond blanc pour la page. */
+
+    min-height: 100vh;
+    /* Donne à la page une hauteur minimale égale à celle de l'écran. */
+
+    display: flex;
+    /* Active le modèle Flexbox. */
+
+    flex-direction: column;
+    /* Place le header, le main et le footer verticalement. */
+}
+
+
+/* Police des titres */
+
+h1, h2, h3 {
+
+    font-family: "Lato", Arial, sans-serif;
+    /* Définit Lato comme police des titres. */
+}
+
+
+/* ========================================= */
+/* 2. LES LIENS                              */
+/* ========================================= */
+
+a {
+
+    color: #19296B;
+    /* Affiche les liens en bleu foncé. */
+
+    text-decoration: none;
+    /* Supprime le soulignement des liens au repos. */
+}
+
+a:hover {
+
+    text-decoration: underline;
+    /* Souligne les liens lorsque la souris les survole. */
+}
+
+
+/* ========================================= */
+/* 3. LE HEADER                              */
+/* ========================================= */
+
+header {
+
+    height: 70px;
+    /* Définit la hauteur du header. */
+
+    width: 100%;
+    /* Le header occupe toute la largeur de l'écran. */
+
+    position: fixed;
+    /* Maintient le header en haut de l'écran. */
+
+    top: 0;
+    /* Place le header tout en haut. */
+
+    left: 0;
+    /* Place le header contre le bord gauche. */
+
+    background-color: #19296B;
+    /* Définit le fond bleu foncé du header. */
+
+    color: #FFFFFF;
+    /* Affiche le texte du header en blanc. */
+
+    display: grid;
+    /* Active le modèle Grid. */
+
+    grid-template-columns: 1fr 3fr 1fr;
+    /* Crée trois colonnes avec un menu central plus large. */
+
+    align-items: center;
+    /* Centre verticalement les éléments du header. */
+}
+
+
+/* Les liens du header */
+
+header a {
+
+    color: #FFFFFF;
+    /* Affiche les liens du header en blanc. */
+
+    text-decoration: none;
+    /* Supprime le soulignement des liens au repos. */
+}
+
+header a:hover {
+
+    text-decoration: underline;
+    /* Souligne les liens du header au survol. */
+}
+
+
+/* Le logo Medigo */
+
+.logo {
+
+    font-family: "Lato", Arial, sans-serif;
+    /* Utilise Lato pour le logo textuel. */
+
+    font-size: 30px;
+    /* Définit la taille du logo textuel. */
+
+    font-weight: bold;
+    /* Affiche le logo textuel en gras. */
+
+    margin-left: 40px;
+    /* Crée un espace entre le logo et le bord gauche. */
+}
+
+
+/* L'image du logo Medigo */
+
+.logo img {
+
+    width: 120px;
+    /* Définit la largeur du logo. */
+
+    height: auto;
+    /* Conserve les proportions de l'image. */
+}
+
+
+/* Le menu central */
+
+header nav {
+
+    width: 100%;
+    /* Le menu occupe toute la largeur de sa colonne. */
+}
+
+header nav ul {
+
+    display: flex;
+    /* Place les liens du menu sur une même ligne. */
+
+    justify-content: center;
+    /* Centre horizontalement les liens du menu. */
+
+    align-items: center;
+    /* Centre verticalement les liens du menu. */
+
+    gap: 20px;
+    /* Ajoute 20 pixels entre les liens. */
+
+    list-style-type: none;
+    /* Supprime les puces de la liste. */
+
+    padding: 0;
+    /* Supprime les marges intérieures de la liste. */
+
+    margin: 0;
+    /* Supprime les marges extérieures de la liste. */
+
+    font-size: 16px;
+    /* Définit la taille du texte du menu. */
+
+    font-weight: bold;
+    /* Affiche les liens du menu central en gras. */
+}
+
+
+/* Le lien Paramètres */
+
+.parametres {
+
+    justify-self: end;
+    /* Place le lien à droite de sa colonne. */
+
+    margin-right: 40px;
+    /* Laisse 40 pixels entre le lien et le bord droit. */
+
+    font-size: 16px;
+    /* Définit la taille du texte. */
+
+    font-weight: normal;
+    /* Affiche Paramètres sans mettre le texte en gras. */
+}
+
+
+/* ========================================= */
+/* 4. LE CONTENU PRINCIPAL                   */
+/* ========================================= */
+
+main {
+
+    flex-grow: 1;
+    /* Permet au contenu principal d'occuper l'espace disponible. */
+
+    margin-top: 70px;
+    /* Empêche le header fixe de masquer le contenu. */
+
+    width: 100%;
+    /* Utilise toute la largeur disponible. */
+
+    padding: 35px 7%;
+    /* Ajoute des marges intérieures autour du contenu. */
+
+    box-sizing: border-box;
+    /* Inclut les marges intérieures dans la largeur totale. */
+
+    background: linear-gradient(180deg, #D6EDFF, #FFFFFF 65%);
+    /* Crée un dégradé du bleu ciel vers le blanc. */
+}
+
+
+/* Le titre principal */
+
+h1 {
+
+    font-size: 48px;
+    /* Définit la taille du titre principal. */
+
+    font-weight: bold;
+    /* Affiche le titre en gras. */
+
+    margin: 0;
+    /* Supprime les marges par défaut du titre. */
+}
+
+
+/* Les paragraphes du contenu principal */
+
+main p {
+
+    font-size: 22px;
+    /* Définit la taille du texte. */
+
+    margin-top: 15px;
+    /* Ajoute un espace au-dessus du paragraphe. */
+}
+
+
+/* ========================================= */
+/* 5. PAGE BIENVENUE                         */
+/* ========================================= */
+
+.identification {
+
+    display: grid;
+    /* Active le modèle Grid. */
+
+    grid-template-columns: 1fr 1fr 1fr;
+    /* Crée trois colonnes de même largeur. */
+
+    width: 100%;
+    /* Utilise toute la largeur disponible. */
+
+    gap: 20px;
+    /* Ajoute 20 pixels entre les cartes. */
+
+    margin-top: 50px;
+    /* Crée un espace entre la question et les cartes. */
+}
+
+
+/* Apparence des cartes d'identification */
+
+.carte-identification {
+
+    min-height: 210px;
+    /* Définit la hauteur minimale des cartes. */
+
+    background-color: #FFFFFF;
+    /* Définit un fond blanc pour les cartes. */
+
+    border: 1px solid rgba(25, 41, 107, 0.35);
+    /* Ajoute une fine bordure bleue semi-transparente. */
+
+    border-radius: 12px;
+    /* Arrondit les quatre angles des cartes. */
+
+    padding: 25px;
+    /* Crée un espace entre le contenu et les bordures. */
+
+    box-sizing: border-box;
+    /* Inclut les marges intérieures et les bordures dans la taille. */
+}
+
+
+/* Les titres des cartes */
+
+.carte-identification h2 {
+
+    font-size: 24px;
+    /* Définit la taille des titres des cartes. */
+
+    font-weight: bold;
+    /* Affiche les titres en gras. */
+
+    margin-top: 0;
+    /* Supprime la marge supérieure des titres. */
+}
+
+
+/* Les liens des cartes */
+
+.carte-identification a {
+
+    text-decoration: none;
+    /* Supprime le soulignement des titres au repos. */
+}
+
+.carte-identification a:hover {
+
+    text-decoration: underline;
+    /* Souligne les titres cliquables au survol. */
+}
+
+
+/* Les descriptions des cartes */
+
+.carte-identification p {
+
+    font-size: 17px;
+    /* Définit la taille des descriptions. */
+
+    margin-top: 25px;
+    /* Ajoute un espace entre le titre et la description. */
+}
+
+
+/* ========================================= */
+/* 6. LE FOOTER                              */
+/* ========================================= */
+
+footer {
+
+    height: 40px;
+    /* Définit la hauteur du footer. */
+
+    background-color: #19296B;
+    /* Définit un fond bleu foncé identique au header. */
+
+    color: #FFFFFF;
+    /* Affiche le texte du footer en blanc. */
+
+    display: flex;
+    /* Place les éléments du footer sur une même ligne. */
+
+    justify-content: space-between;
+    /* Sépare les liens de gauche et le nom de la page à droite. */
+
+    align-items: center;
+    /* Centre verticalement les éléments du footer. */
+
+    padding: 0 40px 0 7%;
+    /* Définit les espacements intérieurs du footer. */
+
+    font-size: 13px;
+    /* Définit la taille du texte du footer. */
+}
+
+
+/* Les liens du footer */
+
+footer a {
+
+    color: #FFFFFF;
+    /* Affiche les liens du footer en blanc. */
+
+    text-decoration: none;
+    /* Supprime le soulignement des liens au repos. */
+}
+
+footer a:hover {
+
+    text-decoration: underline;
+    /* Souligne les liens du footer au survol. */
+}
+
+
+/* Organisation des liens du footer */
+
+footer nav ul {
+
+    display: flex;
+    /* Place les liens et les points sur une même ligne. */
+
+    align-items: center;
+    /* Centre verticalement les éléments. */
+
+    gap: 10px;
+    /* Ajoute un espace entre les liens et les points. */
+
+    list-style-type: none;
+    /* Supprime les puces automatiques de la liste. */
+
+    margin: 0;
+    /* Supprime les marges extérieures de la liste. */
+
+    padding: 0;
+    /* Supprime les marges intérieures de la liste. */
+}
+
+
+/* Les points de séparation */
+
+.separateur {
+
+    color: #FFFFFF;
+    /* Affiche les points en blanc. */
+
+    font-size: 18px;
+    /* Rend les points suffisamment visibles. */
+
+    font-weight: bold;
+    /* Affiche les points en gras. */
+}
+
+
+/* Le nom de la page dans le footer */
+
+footer p {
+
+    margin: 0;
+    /* Supprime les marges par défaut du paragraphe. */
+}
+
+
+/* ========================================= */
+/* 7. ACCESSIBILITE                          */
+/* ========================================= */
+
+a:focus-visible {
+
+    outline: 3px solid #19296B;
+    /* Affiche un contour bleu lors de la navigation au clavier. */
+
+    outline-offset: 3px;
+    /* Éloigne le contour du texte. */
+}
+
+header a:focus-visible,
+footer a:focus-visible {
+
+    outline: 3px solid #FFFFFF;
+    /* Affiche un contour blanc sur les fonds bleus. */
+}
+
+
+/* ========================================= */
+/* 8. PAGE DE CONFIRMATION                   */
+/* ========================================= */
+
+.informations-attente {
+
+    display: grid;
+    /* Active le modèle Grid. */
+
+    grid-template-columns: 1fr 1fr 1fr;
+    /* Crée trois colonnes de même largeur. */
+
+    width: 100%;
+    /* Utilise toute la largeur disponible. */
+
+    gap: 20px;
+    /* Ajoute 20 pixels entre les cartes. */
+
+    margin-top: 50px;
+    /* Crée un espace entre le message et les cartes. */
+}
+
+
+/* Apparence des trois cartes */
+
+.carte-attente {
+
+    min-height: 210px;
+    /* Définit la hauteur minimale des cartes. */
+
+    background-color: #FFFFFF;
+    /* Définit un fond blanc pour les cartes. */
+
+    border: 1px solid rgba(25, 41, 107, 0.35);
+    /* Ajoute une fine bordure bleue semi-transparente. */
+
+    border-radius: 12px;
+    /* Arrondit les quatre angles des cartes. */
+
+    padding: 25px;
+    /* Crée un espace entre le contenu et les bordures. */
+
+    box-sizing: border-box;
+    /* Inclut les marges intérieures et les bordures dans la taille. */
+}
+
+
+/* Les titres des cartes */
+
+.carte-attente h2 {
+
+    font-size: 18px;
+    /* Définit la taille des titres des cartes. */
+
+    font-weight: normal;
+    /* Affiche les titres sans les mettre en gras. */
+
+    color: #19296B;
+    /* Affiche les titres en bleu foncé. */
+
+    margin-top: 0;
+    /* Supprime la marge supérieure des titres. */
+}
+
+
+/* Les valeurs affichées dans les cartes */
+
+.carte-attente .valeur-attente {
+
+    font-size: 44px;
+    /* Affiche les valeurs en gros caractères. */
+
+    font-weight: bold;
+    /* Affiche les valeurs en gras. */
+
+    color: #19296B;
+    /* Affiche les valeurs en bleu foncé. */
+
+    margin-top: 30px;
+    /* Ajoute un espace entre le titre et la valeur. */
+
+    margin-bottom: 0;
+    /* Supprime la marge inférieure des valeurs. */
+}
+
+
+/* Le message de redirection automatique */
+
+main .information-confidentialite {
+
+    width: 100%;
+    /* Utilise toute la largeur disponible sous les cartes. */
+
+    box-sizing: border-box;
+    /* Inclut les marges intérieures dans la largeur totale. */
+
+    font-size: 17px;
+    /* Définit la taille du message d'information. */
+
+    color: #19296B;
+    /* Affiche le message en bleu foncé. */
+
+    margin-top: 60px;
+    /* Ajoute un espace entre les cartes et le message. */
+
+    font-weight: normal;
+    /* Affiche le message sans le mettre en gras. */
+
+    text-align: justify;
+    /* Justifie le texte sur toute la largeur disponible. */
+}
+
+
+/* ========================================= */
+/* 9. PAGE CHIFFRES DE LA JOURNEE            */
+/* ========================================= */
+
+.indicateurs-journee {
+
+    display: grid;
+    /* Active le modèle Grid. */
+
+    grid-template-columns: 1fr 1fr 1fr;
+    /* Crée trois colonnes de même largeur. */
+
+    width: 100%;
+    /* Utilise toute la largeur disponible. */
+
+    gap: 20px;
+    /* Ajoute 20 pixels entre les cartes. */
+
+    margin-top: 70px;
+    /* Crée un espace entre le titre principal et les cartes. */
+}
+
+
+/* Apparence des trois cartes */
+
+.carte-indicateur {
+
+    min-height: 210px;
+    /* Définit la hauteur minimale des cartes. */
+
+    background-color: #FFFFFF;
+    /* Définit un fond blanc pour les cartes. */
+
+    border: 1px solid rgba(25, 41, 107, 0.35);
+    /* Ajoute une fine bordure bleue semi-transparente. */
+
+    border-radius: 12px;
+    /* Arrondit les quatre angles des cartes. */
+
+    padding: 25px;
+    /* Crée un espace entre le contenu et les bordures. */
+
+    box-sizing: border-box;
+    /* Inclut les marges intérieures et les bordures dans la taille. */
+}
+
+
+/* Les titres des cartes */
+
+.carte-indicateur h2 {
+
+    font-size: 18px;
+    /* Définit la taille des titres des cartes. */
+
+    font-weight: normal;
+    /* Affiche les titres sans les mettre en gras. */
+
+    color: #19296B;
+    /* Affiche les titres en bleu foncé. */
+
+    margin-top: 0;
+    /* Supprime la marge supérieure des titres. */
+}
+
+
+/* Les valeurs des indicateurs */
+
+.carte-indicateur .valeur-indicateur {
+
+    font-size: 44px;
+    /* Affiche les valeurs en gros caractères. */
+
+    font-weight: bold;
+    /* Affiche les valeurs en gras. */
+
+    color: #19296B;
+    /* Affiche les valeurs en bleu foncé. */
+
+    margin-top: 30px;
+    /* Ajoute un espace entre le titre et la valeur. */
+
+    margin-bottom: 0;
+    /* Supprime la marge inférieure des valeurs. */
+}
+
+
+/* Le texte explicatif sous les cartes */
+
+main .information-calcul {
+
+    width: 100%;
+    /* Utilise toute la largeur disponible sous les trois cartes. */
+
+    box-sizing: border-box;
+    /* Inclut les marges intérieures dans la largeur totale. */
+
+    font-size: 17px;
+    /* Définit la taille du texte explicatif. */
+
+    color: #19296B;
+    /* Affiche le texte en bleu foncé. */
+
+    font-weight: normal;
+    /* Affiche le texte sans le mettre en gras. */
+
+    text-align: justify;
+    /* Justifie le texte entre les bords gauche et droit. */
+
+    margin-top: 45px;
+    /* Ajoute un espace entre les cartes et le texte. */
+
+    margin-left: 0;
+    /* Supprime la marge extérieure gauche. */
+
+    margin-right: 0;
+    /* Supprime la marge extérieure droite. */
+}
