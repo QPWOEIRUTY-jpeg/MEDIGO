@@ -1,0 +1,833 @@
+/* ========================================= */
+/* FEUILLE DE STYLE : CHOIX DU MEDECIN       */
+/* ========================================= */
+/* Ce fichier est le SEUL CSS de choix_medecins.html.
+   Partie A : les règles communes, copiées de style.css
+   (pour que toutes les pages du groupe se ressemblent).
+   Partie B : les règles propres à cette page. */
+
+/* ######################################### */
+/* PARTIE A : COPIÉ DE style.css             */
+/* ######################################### */
+
+
+/* ========================================= */
+/* A1. STYLE GENERAL DE LA PAGE              */
+/* ========================================= */
+
+body {
+
+    margin: 0;
+    /* Supprime les marges extérieures du navigateur. */
+
+    font-family: "Inter", Arial, sans-serif;
+    /* Définit Inter comme police principale du texte. */
+
+    color: #19296B;
+    /* Définit la couleur bleu foncé du texte. */
+
+    background-color: #FFFFFF;
+    /* Définit un fond blanc pour la page. */
+
+    min-height: 100vh;
+    /* Donne à la page une hauteur minimale égale à celle de l'écran. */
+
+    display: flex;
+    /* Active le modèle Flexbox. */
+
+    flex-direction: column;
+    /* Place le header, le main et le footer verticalement. */
+}
+
+
+/* Police des titres */
+
+h1, h2, h3 {
+
+    font-family: "Lato", Arial, sans-serif;
+    /* Définit Lato comme police des titres. */
+}
+
+
+/* ========================================= */
+/* A2. LES LIENS                             */
+/* ========================================= */
+
+a {
+
+    color: #19296B;
+    /* Affiche les liens en bleu foncé. */
+
+    text-decoration: none;
+    /* Supprime le soulignement des liens au repos. */
+}
+
+a:hover {
+
+    text-decoration: underline;
+    /* Souligne les liens lorsque la souris les survole. */
+}
+
+
+/* ========================================= */
+/* A3. LE HEADER                             */
+/* ========================================= */
+
+header {
+
+    height: 70px;
+    /* Définit la hauteur du header. */
+
+    width: 100%;
+    /* Le header occupe toute la largeur de l'écran. */
+
+    position: fixed;
+    /* Maintient le header en haut de l'écran. */
+
+    top: 0;
+    /* Place le header tout en haut. */
+
+    left: 0;
+    /* Place le header contre le bord gauche. */
+
+    background-color: #19296B;
+    /* Définit le fond bleu foncé du header. */
+
+    color: #FFFFFF;
+    /* Affiche le texte du header en blanc. */
+
+    display: grid;
+    /* Active le modèle Grid. */
+
+    grid-template-columns: 1fr 3fr 1fr;
+    /* Crée trois colonnes avec un menu central plus large. */
+
+    align-items: center;
+    /* Centre verticalement les éléments du header. */
+}
+
+
+/* Les liens du header */
+
+header a {
+
+    color: #FFFFFF;
+    /* Affiche les liens du header en blanc. */
+
+    text-decoration: none;
+    /* Supprime le soulignement des liens au repos. */
+}
+
+header a:hover {
+
+    text-decoration: underline;
+    /* Souligne les liens du header au survol. */
+}
+
+
+/* Le logo Medigo */
+
+.logo {
+
+    font-family: "Lato", Arial, sans-serif;
+    /* Utilise Lato pour le logo textuel. */
+
+    font-size: 30px;
+    /* Définit la taille du logo textuel. */
+
+    font-weight: bold;
+    /* Affiche le logo textuel en gras. */
+
+    margin-left: 40px;
+    /* Crée un espace entre le logo et le bord gauche. */
+}
+
+
+/* L'image du logo Medigo */
+
+.logo img {
+
+    width: 120px;
+    /* Définit la largeur du logo. */
+
+    height: auto;
+    /* Conserve les proportions de l'image. */
+}
+
+
+/* Le menu central */
+
+header nav {
+
+    width: 100%;
+    /* Le menu occupe toute la largeur de sa colonne. */
+}
+
+header nav ul {
+
+    display: flex;
+    /* Place les liens du menu sur une même ligne. */
+
+    justify-content: center;
+    /* Centre horizontalement les liens du menu. */
+
+    align-items: center;
+    /* Centre verticalement les liens du menu. */
+
+    gap: 20px;
+    /* Ajoute 20 pixels entre les liens. */
+
+    list-style-type: none;
+    /* Supprime les puces de la liste. */
+
+    padding: 0;
+    /* Supprime les marges intérieures de la liste. */
+
+    margin: 0;
+    /* Supprime les marges extérieures de la liste. */
+
+    font-size: 16px;
+    /* Définit la taille du texte du menu. */
+
+    font-weight: bold;
+    /* Affiche les liens du menu central en gras. */
+}
+
+
+/* Le lien Paramètres */
+
+.parametres {
+
+    justify-self: end;
+    /* Place le lien à droite de sa colonne. */
+
+    margin-right: 40px;
+    /* Laisse 40 pixels entre le lien et le bord droit. */
+
+    font-size: 16px;
+    /* Définit la taille du texte. */
+
+    font-weight: normal;
+    /* Affiche Paramètres sans mettre le texte en gras. */
+}
+
+
+/* ========================================= */
+/* A4. LE CONTENU PRINCIPAL                  */
+/* ========================================= */
+
+main {
+
+    flex-grow: 1;
+    /* Permet au contenu principal d'occuper l'espace disponible. */
+
+    margin-top: 70px;
+    /* Empêche le header fixe de masquer le contenu. */
+
+    width: 100%;
+    /* Utilise toute la largeur disponible. */
+
+    padding: 35px 7%;
+    /* Ajoute des marges intérieures autour du contenu. */
+
+    box-sizing: border-box;
+    /* Inclut les marges intérieures dans la largeur totale. */
+
+    background: linear-gradient(180deg, #D6EDFF, #FFFFFF 65%);
+    /* Crée un dégradé du bleu ciel vers le blanc. */
+}
+
+
+/* Le titre principal */
+
+h1 {
+
+    font-size: 48px;
+    /* Définit la taille du titre principal. */
+
+    font-weight: bold;
+    /* Affiche le titre en gras. */
+
+    margin: 0;
+    /* Supprime les marges par défaut du titre. */
+}
+
+
+/* Les paragraphes du contenu principal */
+
+main p {
+
+    font-size: 22px;
+    /* Définit la taille du texte. */
+
+    margin-top: 15px;
+    /* Ajoute un espace au-dessus du paragraphe. */
+}
+
+
+/* ========================================= */
+/* A5. LE FOOTER                             */
+/* ========================================= */
+
+footer {
+
+    height: 40px;
+    /* Définit la hauteur du footer. */
+
+    background-color: #19296B;
+    /* Définit un fond bleu foncé identique au header. */
+
+    color: #FFFFFF;
+    /* Affiche le texte du footer en blanc. */
+
+    display: flex;
+    /* Place les éléments du footer sur une même ligne. */
+
+    justify-content: space-between;
+    /* Sépare les liens de gauche et le nom de la page à droite. */
+
+    align-items: center;
+    /* Centre verticalement les éléments du footer. */
+
+    padding: 0 40px 0 7%;
+    /* Définit les espacements intérieurs du footer. */
+
+    font-size: 13px;
+    /* Définit la taille du texte du footer. */
+}
+
+
+/* Les liens du footer */
+
+footer a {
+
+    color: #FFFFFF;
+    /* Affiche les liens du footer en blanc. */
+
+    text-decoration: none;
+    /* Supprime le soulignement des liens au repos. */
+}
+
+footer a:hover {
+
+    text-decoration: underline;
+    /* Souligne les liens du footer au survol. */
+}
+
+
+/* Organisation des liens du footer */
+
+footer nav ul {
+
+    display: flex;
+    /* Place les liens et les points sur une même ligne. */
+
+    align-items: center;
+    /* Centre verticalement les éléments. */
+
+    gap: 10px;
+    /* Ajoute un espace entre les liens et les points. */
+
+    list-style-type: none;
+    /* Supprime les puces automatiques de la liste. */
+
+    margin: 0;
+    /* Supprime les marges extérieures de la liste. */
+
+    padding: 0;
+    /* Supprime les marges intérieures de la liste. */
+}
+
+
+/* Les points de séparation */
+
+.separateur {
+
+    color: #FFFFFF;
+    /* Affiche les points en blanc. */
+
+    font-size: 18px;
+    /* Rend les points suffisamment visibles. */
+
+    font-weight: bold;
+    /* Affiche les points en gras. */
+}
+
+
+/* Le nom de la page dans le footer */
+
+footer p {
+
+    margin: 0;
+    /* Supprime les marges par défaut du paragraphe. */
+}
+
+
+/* ========================================= */
+/* A6. ACCESSIBILITE                         */
+/* ========================================= */
+
+a:focus-visible {
+
+    outline: 3px solid #19296B;
+    /* Affiche un contour bleu lors de la navigation au clavier. */
+
+    outline-offset: 3px;
+    /* Éloigne le contour du texte. */
+}
+
+header a:focus-visible,
+footer a:focus-visible {
+
+    outline: 3px solid #FFFFFF;
+    /* Affiche un contour blanc sur les fonds bleus. */
+}
+
+
+/* ######################################### */
+/* PARTIE B : PROPRE A CETTE PAGE            */
+/* ######################################### */
+
+
+/* ========================================= */
+/* PAGE CHOIX DU MEDECIN                     */
+/* Reprend les couleurs et les cartes de     */
+/* style.css (bleu #19296B, coins 12px).     */
+/* ========================================= */
+
+
+/* Bouton retour et titre côte à côte */
+
+.haut-de-page {
+
+    display: flex;
+    /* Place le bouton retour et le titre sur une même ligne. */
+
+    align-items: flex-start;
+    /* Aligne le bouton et le titre en haut. */
+
+    gap: 30px;
+    /* Ajoute 30 pixels entre le bouton et le titre. */
+}
+
+
+/* Le bouton retour */
+
+.bouton-retour {
+
+    padding: 10px 20px;
+    /* Crée un espace autour du texte du bouton. */
+
+    border: 1px solid #19296B;
+    /* Ajoute une bordure bleu foncé. */
+
+    border-radius: 12px;
+    /* Arrondit les angles comme les cartes. */
+
+    background-color: #FFFFFF;
+    /* Définit un fond blanc. */
+
+    font-weight: bold;
+    /* Affiche le texte en gras. */
+
+    margin-top: 10px;
+    /* Aligne le bouton avec le titre. */
+}
+
+
+/* Le groupe de cartes (fieldset) */
+
+.liste-medecins {
+
+    border: none;
+    /* Supprime le cadre ajouté par défaut par le navigateur. */
+
+    padding: 0;
+    /* Supprime les marges intérieures par défaut. */
+
+    margin: 40px 0 0 0;
+    /* Crée un espace entre le titre et les cartes. */
+}
+
+
+/* La phrase au-dessus des cartes (legend) */
+
+.liste-medecins legend {
+
+    font-size: 22px;
+    /* Même taille que les paragraphes de la page. */
+
+    font-weight: bold;
+    /* Affiche la phrase en gras. */
+
+    margin-bottom: 20px;
+    /* Ajoute un espace sous la phrase. */
+}
+
+
+/* La grille des cartes */
+
+.grille-medecins {
+
+    display: grid;
+    /* Active le modèle Grid. */
+
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    /* Autant de colonnes que possible, chaque carte fait au moins 230 pixels. */
+
+    gap: 20px;
+    /* Ajoute 20 pixels entre les cartes. */
+}
+
+
+/* Une carte médecin */
+
+.carte {
+
+    background-color: #FFFFFF;
+    /* Définit un fond blanc pour les cartes. */
+
+    border: 1px solid rgba(25, 41, 107, 0.35);
+    /* Même fine bordure bleue que les autres cartes du site. */
+
+    border-radius: 12px;
+    /* Arrondit les quatre angles des cartes. */
+
+    padding: 25px;
+    /* Crée un espace entre le contenu et les bordures. */
+
+    cursor: pointer;
+    /* Affiche une main au survol : la carte est cliquable. */
+}
+
+
+/* Survol d'une carte */
+
+.carte:hover {
+
+    border-color: #19296B;
+    /* La bordure devient bleu foncé au survol. */
+}
+
+
+/* On cache le rond du bouton radio : toute la carte sert de bouton */
+
+.carte input {
+
+    position: absolute;
+    /* Sort le bouton du flux de la page. */
+
+    opacity: 0;
+    /* Rend le bouton invisible (il reste utilisable). */
+}
+
+
+/* La carte choisie */
+/* :has(input:checked) = la carte qui contient un bouton coché */
+
+.carte:has(input:checked) {
+
+    border: 3px solid #19296B;
+    /* Bordure épaisse bleu foncé. */
+
+    background-color: #D6EDFF;
+    /* Fond bleu ciel, la même couleur que le haut du dégradé. */
+}
+
+
+/* Dans la carte choisie, l'étiquette passe en blanc pour rester visible */
+
+.carte:has(input:checked) .carte-badge {
+
+    background-color: #FFFFFF;
+    /* Fond blanc sur le fond bleu ciel. */
+}
+
+
+/* Contour visible quand on navigue au clavier (touche Tab) */
+
+.carte:has(input:focus-visible) {
+
+    outline: 3px solid #19296B;
+    /* Affiche un contour bleu. */
+
+    outline-offset: 3px;
+    /* Éloigne le contour de la carte. */
+}
+
+
+/* Contenu de la carte, empilé et centré */
+
+.carte-contenu {
+
+    display: flex;
+    /* Active le modèle Flexbox. */
+
+    flex-direction: column;
+    /* Place les éléments les uns sous les autres. */
+
+    align-items: center;
+    /* Centre les éléments horizontalement. */
+
+    gap: 6px;
+    /* Ajoute un petit espace entre les éléments. */
+
+    text-align: center;
+    /* Centre le texte. */
+}
+
+
+/* Le rond avec les initiales */
+
+.carte-initiales {
+
+    width: 70px;
+    /* Largeur du rond. */
+
+    height: 70px;
+    /* Hauteur du rond (égale à la largeur). */
+
+    border-radius: 50%;
+    /* 50 % = un cercle parfait. */
+
+    background-color: #19296B;
+    /* Fond bleu foncé. */
+
+    color: #FFFFFF;
+    /* Initiales en blanc. */
+
+    display: flex;
+    /* Active Flexbox pour centrer les initiales. */
+
+    align-items: center;
+    /* Centre verticalement. */
+
+    justify-content: center;
+    /* Centre horizontalement. */
+
+    font-family: "Lato", Arial, sans-serif;
+    /* Même police que les titres. */
+
+    font-size: 24px;
+    /* Taille des initiales. */
+
+    font-weight: bold;
+    /* Initiales en gras. */
+
+    margin-bottom: 8px;
+    /* Espace sous le rond. */
+}
+
+
+/* Le nom du médecin */
+
+.carte-nom {
+
+    font-family: "Lato", Arial, sans-serif;
+    /* Même police que les titres. */
+
+    font-size: 22px;
+    /* Taille du nom. */
+
+    font-weight: bold;
+    /* Nom en gras. */
+}
+
+
+/* La spécialité */
+
+.carte-specialite {
+
+    font-size: 17px;
+    /* Même taille que les descriptions des autres cartes. */
+
+    margin-bottom: 8px;
+    /* Espace sous la spécialité. */
+}
+
+
+/* La petite étiquette (patients avant vous, absent...) */
+
+.carte-badge {
+
+    background-color: #D6EDFF;
+    /* Fond bleu ciel. */
+
+    border-radius: 20px;
+    /* Coins très arrondis : forme de pilule. */
+
+    padding: 3px 12px;
+    /* Espace autour du texte. */
+
+    font-size: 14px;
+    /* Petit texte. */
+
+    font-weight: bold;
+    /* Texte en gras. */
+}
+
+
+/* Le temps d'attente estimé */
+/* (pas "carte-attente" : ce nom est déjà utilisé par une autre page du groupe) */
+
+.carte-temps {
+
+    font-size: 14px;
+    /* Petit texte. */
+}
+
+
+/* Médecin absent : carte grisée et non cliquable */
+
+.carte.absent {
+
+    opacity: 0.5;
+    /* Rend la carte à moitié transparente. */
+
+    cursor: not-allowed;
+    /* Affiche un curseur « interdit ». */
+}
+
+.carte.absent:hover {
+
+    border-color: rgba(25, 41, 107, 0.35);
+    /* Pas de changement de bordure au survol. */
+}
+
+
+/* La barre des trois boutons */
+
+.barre-actions {
+
+    display: flex;
+    /* Place les boutons sur une même ligne. */
+
+    justify-content: center;
+    /* Centre les boutons. */
+
+    flex-wrap: wrap;
+    /* Passe à la ligne si l'écran est trop étroit. */
+
+    gap: 20px;
+    /* Ajoute 20 pixels entre les boutons. */
+
+    margin-top: 40px;
+    /* Espace entre les cartes et les boutons. */
+}
+
+
+/* Tous les boutons de la page */
+
+main button {
+
+    padding: 12px 24px;
+    /* Espace autour du texte. */
+
+    border: 1px solid #19296B;
+    /* Bordure bleu foncé. */
+
+    border-radius: 12px;
+    /* Coins arrondis comme les cartes. */
+
+    background-color: #FFFFFF;
+    /* Fond blanc. */
+
+    color: #19296B;
+    /* Texte bleu foncé. */
+
+    font-family: "Inter", Arial, sans-serif;
+    /* Même police que le texte. */
+
+    font-size: 17px;
+    /* Taille du texte. */
+
+    font-weight: bold;
+    /* Texte en gras. */
+
+    cursor: pointer;
+    /* Main au survol. */
+}
+
+main button:hover {
+
+    background-color: #D6EDFF;
+    /* Fond bleu ciel au survol. */
+}
+
+
+/* Le bouton principal « Confirmer mon arrivée » */
+
+main .bouton-confirmer {
+
+    background-color: #19296B;
+    /* Fond bleu foncé : c'est le bouton le plus important. */
+
+    color: #FFFFFF;
+    /* Texte blanc. */
+}
+
+main .bouton-confirmer:hover {
+
+    background-color: #0F1A47;
+    /* Bleu encore plus foncé au survol. */
+}
+
+
+/* Les petites fenêtres (popover) : recherche et secrétariat */
+
+.panneau {
+
+    border: 1px solid rgba(25, 41, 107, 0.35);
+    /* Même bordure que les cartes. */
+
+    border-radius: 12px;
+    /* Coins arrondis. */
+
+    padding: 30px;
+    /* Espace intérieur. */
+
+    color: #19296B;
+    /* Texte bleu foncé. */
+}
+
+
+/* Le formulaire de recherche, champs les uns sous les autres */
+
+.panneau form {
+
+    display: flex;
+    /* Active Flexbox. */
+
+    flex-direction: column;
+    /* Empile les éléments. */
+
+    gap: 12px;
+    /* Espace entre les éléments. */
+}
+
+
+/* Le champ de recherche */
+
+.panneau input {
+
+    padding: 10px;
+    /* Espace dans le champ. */
+
+    border: 1px solid rgba(25, 41, 107, 0.35);
+    /* Même bordure que les cartes. */
+
+    border-radius: 8px;
+    /* Coins arrondis. */
+
+    font-size: 17px;
+    /* Taille du texte tapé. */
+}
+
+
+/* Fond assombri derrière la petite fenêtre */
+
+.panneau::backdrop {
+
+    background-color: rgba(25, 41, 107, 0.3);
+    /* Voile bleu transparent sur le reste de la page. */
+}
