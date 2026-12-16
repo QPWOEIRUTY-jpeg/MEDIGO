@@ -4,26 +4,52 @@
 .accueil {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 2rem;
+  gap: 40px;
   align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
 }
+
+/* les 3 boutons les uns sous les autres */
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  max-width: 340px;
-  margin-top: 1.5rem;
+  gap: 15px;
+  max-width: 360px;
 }
-.file { text-align: center; }
-.file ol { list-style: none; }
+
+/* carte de la file d'attente */
+.file {
+  text-align: center;
+}
+
+.file ol {
+  list-style: none;
+}
+
 .file li {
-  padding: 0.35rem;
-  color: #5B6B7F;
-  font-size: 1.1rem;
+  padding: 8px 0;
+  font-size: 18px;
+  color: #53618F;
+  border-top: 1px solid #DCE7FF;
 }
+
+/* le premier de la file est mis en avant */
 .file li:first-child {
-  color: #0B3C5D;
-  font-size: 1.6rem;
+  border-top: none;
+  font-size: 28px;
   font-weight: 700;
-  font-family: "Poppins", Arial, sans-serif;
+  color: #19296B;
+}
+
+.accueil + .note {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 760px) {
+  .accueil {
+    grid-template-columns: 1fr;
+  }
 }

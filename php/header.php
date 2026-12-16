@@ -33,8 +33,6 @@ if ($role == "medecin") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Medigo - <?php echo $titre; ?></title>
-    <!-- polices Poppins (titres) et Inter (texte) depuis Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <?php if (isset($css)) { ?>
         <link rel="stylesheet" href="css/<?php echo $css; ?>">
@@ -43,7 +41,7 @@ if ($role == "medecin") {
 <body>
     <header>
         <div class="barre">
-            <a href="index.php" class="logo"><img src="images/logo-medigo.svg" alt="Medigo"></a>
+            <a href="index.php" class="logo"><img src="images/logo-medigo-blanc.svg" alt="Medigo"></a>
 
             <ul class="menu-centre">
                 <?php

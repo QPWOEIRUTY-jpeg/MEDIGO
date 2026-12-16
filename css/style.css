@@ -1,82 +1,75 @@
 /* Styles communs a toutes les pages de Medigo
-   (chaque page a aussi son propre fichier dans css/)
+   (meme style que les pages du groupe)
+   chaque page a aussi son propre fichier dans css/
 
    Couleurs utilisees :
-   #0B3C5D = bleu fonce (boutons, bandeaux, liens)
-   #072A42 = bleu encore plus fonce (quand on survole un bouton)
-   #1B3A57 = couleur des titres
-   #1F2933 = couleur du texte
-   #5B6B7F = gris pour les petits textes
-   #6B7A99 / #D9E1EA = bordures
-   #F7F9FC = fond tres clair
-   #E8F3E8 / #3E7B3E = vert pour "c'est votre tour"
+   #19296B = bleu marine (header, footer, titres, boutons)
+   #263B91 = bleu marine plus clair (survol des boutons)
+   #DCE7FF = bleu tres clair (pastilles)
+   #D6ECFF / #E8F5FF = degrade bleu ciel en haut de la page
+   #53618F = texte secondaire
+   rgba(25, 41, 107, .35) = bordure des cartes
 */
-/* on enleve les marges par defaut du navigateur */
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* page entiere : police Inter, fond blanc.
-   display flex + column = le footer reste en bas */
 body {
-  font-family: "Inter", Arial, sans-serif;
+  font-family: Arial, sans-serif;
   font-size: 18px;
+  color: #19296B;
   background: #FFFFFF;
-  color: #1F2933;
   line-height: 1.5;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding-top: 70px; /* place pour le header fixe */
 }
 
-h1, h2, .bouton { font-family: "Poppins", Arial, sans-serif; }
+a {
+  color: inherit;
+}
+
 h1 {
-  color: #1B3A57;
   font-size: 48px;
   font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 0.4rem;
-}
-h2 {
-  color: #1B3A57;
-  font-size: 24px;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-a { color: #0B3C5D; }
-:focus-visible {
-  outline: 3px solid #0B3C5D;
-  outline-offset: 3px;
+  line-height: 1.15;
+  margin-bottom: 15px;
 }
 
-/* header : 70px, fixe en haut, toute la largeur, sans bordure ni ombre */
+h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* header : 70px, fixe en haut, fond bleu marine, texte blanc */
 header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 70px;
-  background: #FFFFFF;
+  background: #19296B;
+  color: #FFFFFF;
   z-index: 10;
 }
 
-/* barre du haut : logo a gauche, menu au centre, lien parametres a droite */
+/* 3 zones : logo a gauche, menu au centre, parametres a droite */
 header .barre {
-  max-width: 1100px;
   height: 70px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-  display: flex;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
 }
 
 .logo img {
-  height: 36px;
   display: block;
+  width: 118px;
+  height: auto;
 }
 
 /* liens du milieu : 20px entre eux, en gras si page active */
@@ -86,116 +79,116 @@ header .barre {
   gap: 20px;
 }
 
-.menu-centre a,
-.lien-droite {
-  font-family: "Poppins", Arial, sans-serif;
+.menu-centre a {
   font-size: 18px;
-  color: #1F2933;
   text-decoration: none;
+}
+
+.menu-centre a:hover {
+  text-decoration: underline;
 }
 
 .menu-centre a.actif {
   font-weight: 700;
-  color: #0B3C5D;
 }
 
-/* lien de droite : 40px du menu, souligne si page active */
+/* lien parametres a droite */
 .lien-droite {
-  margin-left: 40px;
+  justify-self: end;
+  font-size: 18px;
+  text-decoration: none;
 }
 
 .lien-droite.actif {
   text-decoration: underline;
-  color: #0B3C5D;
+  text-underline-offset: 5px;
 }
 
-.menu-centre a:hover,
-.lien-droite:hover {
-  color: #0B3C5D;
-}
-
-/* contenu */
-/* contenu centre, largeur max 1100px */
+/* contenu : degrade bleu ciel en haut, puis blanc */
 main {
   flex: 1;
   width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem;
-}
-.sous-titre {
-  color: #5B6B7F;
-  margin-bottom: 2rem;
-}
-.note {
-  color: #5B6B7F;
-  font-size: 0.9rem;
-  margin-top: 1.5rem;
+  margin-top: 70px;
+  padding: 50px 7% 55px;
+  background: linear-gradient(180deg, #D6ECFF 0, #E8F5FF 220px, #FFFFFF 500px);
 }
 
-/* cartes */
-/* bandeau bleu epais en haut de la carte */
+.sous-titre {
+  font-size: 22px;
+  margin-bottom: 40px;
+}
+
+.note {
+  color: #53618F;
+  font-size: 15px;
+  margin-top: 30px;
+}
+
+/* cartes blanches avec une fine bordure bleue */
 .carte {
   background: #FFFFFF;
-  border: 1px solid #6B7A99;
-  border-top: 10px solid #0B3C5D;
-  border-radius: 10px;
-  padding: 1.5rem;
+  border: 1px solid rgba(25, 41, 107, .35);
+  border-radius: 12px;
+  padding: 30px;
 }
 
+/* boutons : blanc avec bordure par defaut, bleu plein pour le bouton principal */
 .bouton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 48px;
-  padding: 10px;
-  background: rgba(255, 255, 255, 0.8); /* blanc semi transparent */
-  color: #0B3C5D;
-  border: 1px solid #0B3C5D;
-  border-radius: 0; /* boutons rectangulaires */
-  box-shadow: none;
-  font-size: 18px;
-  font-weight: 600;
+  min-height: 48px;
+  padding: 10px 28px;
+  background: #FFFFFF;
+  color: #19296B;
+  border: 1px solid #19296B;
+  border-radius: 10px;
+  font: bold 18px Arial, sans-serif;
   text-decoration: none;
   cursor: pointer;
 }
+
 .bouton:hover {
-  background: #0B3C5D;
+  background: #EEF6FF;
+}
+
+.bouton.principal {
+  background: #19296B;
   color: #FFFFFF;
 }
-/* petit rond vert avant le texte */
-.tour::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #3E7B3E;
+
+.bouton.principal:hover {
+  background: #263B91;
 }
 
+/* petite pastille bleu clair (ex : "3 patients en attente") */
 .badge {
   display: inline-block;
-  background: #F7F9FC;
-  color: #0B3C5D;
-  border: 1px solid #D9E1EA;
-  border-radius: 20px;
-  padding: 0.15rem 0.8rem;
-  font-size: 0.85rem;
-  font-weight: 600;
+  background: #DCE7FF;
+  color: #19296B;
+  border-radius: 999px;
+  padding: 3px 14px;
+  font-size: 16px;
+  font-weight: 700;
 }
 
-/* footer : 40px, en bas, meme couleur que le fond, sans bordure */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #19296B;
+  outline-offset: 3px;
+}
+
+/* footer : 40px, fond bleu marine, texte blanc */
 footer {
-  height: 40px;
-  background: #FFFFFF;
+  background: #19296B;
+  color: #FFFFFF;
   font-size: 14px;
-  color: #5B6B7F;
 }
 
 footer .barre {
-  max-width: 1100px;
-  height: 40px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
+  min-height: 40px;
+  padding: 0 40px 0 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -208,43 +201,46 @@ footer ul {
 }
 
 footer li + li::before {
-  content: "·";
-  margin: 0 8px;
+  content: "•";
+  margin: 0 12px;
 }
 
 footer a {
-  color: #5B6B7F;
+  color: #FFFFFF;
   text-decoration: none;
 }
 
 footer a:hover {
-  color: #0B3C5D;
+  text-decoration: underline;
 }
 
 /* nom de la page a droite */
 .nom-page {
-  font-weight: 600;
+  white-space: nowrap;
 }
 
-/* valeurs des indicateurs (chiffres) */
-.indicateur {
-  font-size: 48px;
-  font-weight: 700;
-  color: #0B3C5D;
-}
-
-/* sur telephone (ecran < 760px) : une seule colonne */
-@media (max-width: 760px) {
-  .accueil, .deux-colonnes {
-    grid-template-columns: 1fr;
+/* sur telephone : menu sous le logo */
+@media (max-width: 700px) {
+  header {
+    height: auto;
+  }
+  header .barre {
+    height: auto;
+    padding: 10px 18px;
+    grid-template-columns: 1fr auto;
+    row-gap: 8px;
+  }
+  .menu-centre {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 12px;
+    font-size: 15px;
+  }
+  main {
+    margin-top: 104px;
+    padding: 30px 6% 42px;
   }
   h1 {
     font-size: 36px;
-  }
-  .menu-centre {
-    gap: 12px;
-  }
-  .lien-droite {
-    margin-left: 16px;
   }
 }

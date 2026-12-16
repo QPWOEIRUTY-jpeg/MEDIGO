@@ -77,10 +77,12 @@ include "php/header.php";
             <section class="deux-colonnes">
                 <form class="carte" method="post" action="appeler-patient.php">
                     <h2>Patient suivant</h2>
+                    <!-- initiales : premiere lettre du prenom + premiere lettre du nom -->
+                    <div class="initiales"><?php echo mb_substr($file[0]["prenom"], 0, 1) . mb_substr($file[0]["nom"], 0, 1); ?></div>
                     <p class="patient-suivant"><?php echo $premier; ?></p>
                     <p class="heure">Premier dans la file · arrivé(e) à <?php echo $file[0]["arrivee"]; ?></p>
                     <input type="hidden" name="patient" value="<?php echo $premier; ?>">
-                    <button type="submit" class="bouton">Appeler le suivant</button>
+                    <button type="submit" class="bouton principal">Appeler le suivant</button>
                 </form>
 
                 <form class="carte" method="post" action="appeler-patient.php">

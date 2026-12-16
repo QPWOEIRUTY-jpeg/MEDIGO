@@ -1,68 +1,128 @@
 /* styles de la page Appeler un patient */
 
+h1,
+.sous-titre,
+.deux-colonnes,
+.resultat,
+.erreur,
+.vide,
+.note,
+.reset {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* pastille verte "C'est votre tour" */
 .tour {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 10px;
   background: #E8F3E8;
-  color: #3E7B3E;
+  color: #2F6A2F;
   border-radius: 999px;
-  padding: 0.7rem 1.4rem;
-  font-weight: 500;
+  padding: 10px 22px;
+  font-weight: 700;
 }
 
-/* 2 colonnes de meme largeur */
+/* petit rond vert avant le texte */
+.tour::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2F6A2F;
+}
+
+.resultat {
+  margin-bottom: 25px;
+}
+
+/* 2 cartes cote a cote, de meme largeur */
 .deux-colonnes {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  gap: 20px;
 }
+
 .deux-colonnes .carte {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 15px;
 }
+
+/* rond avec les initiales du patient, comme sur la page des medecins */
+.initiales {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #19296B;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+}
+
 .patient-suivant {
-  font-family: "Poppins", Arial, sans-serif;
-  font-size: 1.3rem;
-  font-weight: 600;
+  font-size: 28px;
+  font-weight: 700;
 }
-.heure { color: #5B6B7F; }
+
+.heure {
+  color: #53618F;
+}
+
+/* liste des patients a cocher */
 .liste-patients {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 10px;
 }
+
 .liste-patients label {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  padding: 0.7rem 1rem;
-  border: 1px solid #D9E1EA;
-  border-radius: 8px;
+  gap: 15px;
+  padding: 12px 16px;
+  border: 1px solid rgba(25, 41, 107, .35);
+  border-radius: 10px;
   cursor: pointer;
 }
-.liste-patients label:hover { background: #F7F9FC; }
+
+/* le nom prend toute la place, l'heure reste a droite */
+.liste-patients label span:first-of-type {
+  flex: 1;
+}
+
+.liste-patients label:hover {
+  background: #EEF6FF;
+}
+
 .liste-patients input:checked + span {
-  color: #0B3C5D;
-  font-weight: 600;
+  font-weight: 700;
 }
+
 .erreur {
-  color: #B42318;
-  font-weight: 600;
-  margin-top: 1.5rem;
+  color: #C0392B;
+  font-weight: 700;
+  margin-bottom: 25px;
 }
-.resultat { margin-top: 1.5rem; }
 
 /* message quand la file est vide */
 .vide {
-  max-width: 600px;
+  text-align: center;
 }
 
 /* bouton pour remettre la file a zero, un peu a l'ecart */
 .reset {
-  margin-top: 2rem;
+  margin-top: 20px;
+}
+
+@media (max-width: 760px) {
+  .deux-colonnes {
+    grid-template-columns: 1fr;
+  }
 }

@@ -13,9 +13,9 @@ include "php/header.php";   // haut de page + menu
                 <h1>Votre arrivée au cabinet,<br>en toute simplicité</h1>
                 <p class="sous-titre">Signalez votre présence en quelques secondes, puis installez-vous en salle d'attente.</p>
                 <div class="actions">
-                    <a href="connexion.php" class="bouton">S'identifier</a>
-                    <a href="inscription.php" class="bouton secondaire">Créer un compte</a>
-                    <a href="invite.php" class="bouton secondaire">Continuer sans compte</a>
+                    <a href="connexion.php" class="bouton principal">S'identifier</a>
+                    <a href="inscription.php" class="bouton">Créer un compte</a>
+                    <a href="invite.php" class="bouton">Continuer sans compte</a>
                 </div>
             </div>
 

@@ -1,22 +1,39 @@
 /* styles de la page FAQ */
 
+h1,
+.sous-titre,
+.faq,
+.faq + .note {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .faq {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  max-width: 800px;
+  gap: 15px;
 }
+
+/* chaque question est une carte blanche */
 .faq details {
-  border: 1px solid #6B7A99;
-  border-left: 6px solid #0B3C5D;
-  border-radius: 10px;
-  padding: 1rem 1.3rem;
+  background: #FFFFFF;
+  border: 1px solid rgba(25, 41, 107, .35);
+  border-radius: 12px;
+  padding: 18px 24px;
 }
-.faq details[open] { background: #F7F9FC; }
+
+.faq details[open] {
+  background: #F7F9FF;
+}
+
 .faq summary {
   cursor: pointer;
-  font-family: "Poppins", Arial, sans-serif;
-  font-weight: 600;
-  color: #1B3A57;
+  font-weight: 700;
+  font-size: 20px;
 }
-.faq details p { margin-top: 0.7rem; }
+
+.faq details p {
+  margin-top: 12px;
+  color: #53618F;
+}
