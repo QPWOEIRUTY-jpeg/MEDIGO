@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Choisir mon médecin – Medigo</title>
+
+    <!-- La seule feuille de style de cette page (elle contient déjà les styles communs du groupe) -->
+    <link rel="stylesheet" href="./css/choix_medecins.css">
+</head>
+
+<body>
+
+    <!-- ====================================== -->
+    <!-- HEADER : LOGO, MENU ET PARAMETRES      -->
+    <!-- ====================================== -->
+
+    <header>
+
+        <!-- Logo Medigo, cliquable pour revenir à l'accueil -->
+        <a class="logo" href="accueil.html">
+            <!-- logo en SVG (image vectorielle, nette à toutes les tailles), version blanche pour le header bleu foncé -->
+            <img src="images/logo-medigo-blanc.svg" alt="Medigo">
+        </a>
+
+        <!-- Menu de navigation principal -->
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="accueil.html">Accueil</a></li>
+                <li><a href="mes_documents.html">Documents</a></li>
+                <li><a href="historique.html">Historique</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Accès aux paramètres, à droite -->
+        <a class="parametres" href="parametres.html">
+            Paramètres
+        </a>
+
+    </header>
+
+
+    <!-- ====================================== -->
+    <!-- CONTENU PRINCIPAL                      -->
+    <!-- ====================================== -->
+
+    <main>
+
+        <!-- Bouton retour et titre de la page -->
+        <div class="haut-de-page">
+
+            <a class="bouton-retour" href="accueil.html">
+                Retour
+            </a>
+
+            <div>
+                <h1>Choisir mon médecin</h1>
+
+                <p>
+                    Chaque médecin possède sa propre file d’attente.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- ================================== -->
+        <!-- FORMULAIRE DE CHOIX DU MEDECIN     -->
+        <!-- ================================== -->
+
+        <!-- action = la page qui reçoit le choix quand on confirme -->
+        <!-- method="post" = le choix est envoyé sans apparaître dans l'adresse -->
+        <form class="choix-medecin"
+              action="index.php?cible=arrivee&amp;fonction=confirmer"
+              method="post">
+
+            <!-- Message si aucun médecin n'est disponible -->
+            <!-- hidden = caché pour l'instant (on l'affichera plus tard en PHP) -->
+            <p class="message-vide" hidden>
+                Aucun médecin n’est disponible pour le moment.
+            </p>
+
+
+            <!-- Liste des médecins -->
+            <!-- fieldset regroupe les choix, legend est le titre du groupe -->
+            <fieldset class="liste-medecins">
+
+                <legend>
+                    Touchez le médecin que vous venez voir
+                </legend>
+
+                <div class="grille-medecins">
+
+
+                    <!-- Carte du médecin 1 -->
+                    <!-- label entoure toute la carte : cliquer n'importe où coche le bouton radio -->
+                    <label class="carte">
+
+                        <!-- bouton radio : un seul choix possible (même name pour tous) -->
+                        <input type="radio"
+                               name="id_medecin"
+                               value="1"
+                               required>
+
+                        <span class="carte-contenu">
+
+                            <!-- rond avec les initiales, à la place d'une photo -->
+                            <span class="carte-initiales">CM</span>
+
+                            <span class="carte-nom">
+                                Dr Camille Martin
+                            </span>
+
+                            <span class="carte-specialite">
+                                Médecine générale
+                            </span>
+
+                            <!-- nombre de patients dans sa file et attente estimée -->
+                            <span class="carte-badge">3 patients avant vous</span>
+                            <span class="carte-temps">Attente estimée : environ 45 min</span>
+
+                        </span>
+
+                    </label>
+
+
+                    <!-- Carte du médecin 2 -->
+                    <label class="carte">
+
+                        <input type="radio"
+                               name="id_medecin"
+                               value="2"
+                               required>
+
+                        <span class="carte-contenu">
+
+                            <span class="carte-initiales">SB</span>
+
+                            <span class="carte-nom">
+                                Dr Sarah Bernard
+                            </span>
+
+                            <span class="carte-specialite">
+                                Dermatologie
+                            </span>
+
+                            <span class="carte-badge">1 patient avant vous</span>
+                            <span class="carte-temps">Attente estimée : environ 20 min</span>
+
+                        </span>
+
+                    </label>
+
+
+                    <!-- Carte du médecin 3 -->
+                    <label class="carte">
+
+                        <input type="radio"
+                               name="id_medecin"
+                               value="3"
+                               required>
+
+                        <span class="carte-contenu">
+
+                            <span class="carte-initiales">HP</span>
+
+                            <span class="carte-nom">
+                                Dr Hugo Petit
+                            </span>
+
+                            <span class="carte-specialite">
+                                Cardiologie
+                            </span>
+
+                            <span class="carte-badge">Pas d’attente</span>
+
+                        </span>
+
+                    </label>
+
+
+                    <!-- Carte du médecin 4 : absent aujourd'hui -->
+                    <!-- classe "absent" = carte grisée en CSS -->
+                    <!-- disabled = le bouton radio ne peut pas être coché -->
+                    <label class="carte absent">
+
+                        <input type="radio"
+                               name="id_medecin"
+                               value="4"
+                               disabled>
+
+                        <span class="carte-contenu">
+
+                            <span class="carte-initiales">JR</span>
+
+                            <span class="carte-nom">
+                                Dr Julien Roux
+                            </span>
+
+                            <span class="carte-specialite">
+                                Pédiatrie
+                            </span>
+
+                            <span class="carte-badge">Absent aujourd’hui</span>
+
+                        </span>
+
+                    </label>
+
+
+                </div>
+
+            </fieldset>
+
+
+            <!-- Barre contenant les trois boutons -->
+            <div class="barre-actions">
+
+                <!-- popovertarget = ouvre la petite fenêtre qui a cet id -->
+                <button type="button"
+                        popovertarget="panneau-recherche">
+                    Rechercher
+                </button>
+
+                <!-- type="submit" = envoie le formulaire -->
+                <button type="submit"
+                        class="bouton-confirmer">
+                    Confirmer mon arrivée
+                </button>
+
+                <button type="button"
+                        popovertarget="message-secretariat">
+                    Je ne trouve pas mon médecin
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- ================================== -->
+        <!-- PANNEAU DE RECHERCHE               -->
+        <!-- ================================== -->
+
+        <!-- popover = petite fenêtre cachée qui s'ouvre par-dessus la page -->
+        <div id="panneau-recherche"
+             class="panneau"
+             popover>
+
+            <form action="choix_medecins.html"
+                  method="get"
+                  role="search">
+
+                <label for="recherche">
+                    Nom du médecin
+                </label>
+
+                <input type="search"
+                       id="recherche"
+                       name="recherche"
+                       placeholder="Ex. : Martin">
+
+                <button type="submit">
+                    Rechercher
+                </button>
+
+                <button type="button"
+                        popovertarget="panneau-recherche"
+                        popovertargetaction="hide">
+                    Fermer
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- ================================== -->
+        <!-- MESSAGE DU SECRETARIAT             -->
+        <!-- ================================== -->
+
+        <div id="message-secretariat"
+             class="panneau"
+             popover>
+
+            <p>
+                Veuillez vous adresser au secrétariat du cabinet.
+            </p>
+
+            <button type="button"
+                    popovertarget="message-secretariat"
+                    popovertargetaction="hide">
+                Fermer
+            </button>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- ====================================== -->
+    <!-- FOOTER                                 -->
+    <!-- ====================================== -->
+
+    <footer>
+
+        <!-- Liens utiles, séparés par des points (classe separateur) -->
+        <nav aria-label="Liens utiles">
+
+            <ul>
+                <li><a href="faq.html">FAQ</a></li>
+                <li class="separateur">·</li>
+                <li><a href="cgu.html">Conditions générales d’utilisation</a></li>
+                <li class="separateur">·</li>
+                <li><a href="mentions-legales.html">Mentions légales</a></li>
+            </ul>
+
+        </nav>
+
+        <!-- Nom de la page actuelle, à droite -->
+        <p>Choix du médecin</p>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Mes documents – Medigo</title>
+
+    <!-- La seule feuille de style de cette page (elle contient déjà les styles communs du groupe) -->
+    <link rel="stylesheet" href="./css/mes_documents.css">
+</head>
+
+<body>
+
+    <!-- ====================================== -->
+    <!-- HEADER : LOGO, MENU ET PARAMETRES      -->
+    <!-- ====================================== -->
+
+    <header>
+
+        <!-- Logo Medigo, cliquable pour revenir à l'accueil -->
+        <a class="logo" href="accueil.html">
+            <!-- logo en SVG (image vectorielle, nette à toutes les tailles), version blanche pour le header bleu foncé -->
+            <img src="images/logo-medigo-blanc.svg" alt="Medigo">
+        </a>
+
+        <!-- Menu de navigation principal -->
+        <!-- aria-current="page" indique la page où l'on se trouve -->
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="accueil.html">Accueil</a></li>
+                <li><a href="mes_documents.html" aria-current="page">Documents</a></li>
+                <li><a href="historique.html">Historique</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Accès aux paramètres, à droite -->
+        <a class="parametres" href="parametres.html">
+            Paramètres
+        </a>
+
+    </header>
+
+
+    <!-- ====================================== -->
+    <!-- CONTENU PRINCIPAL                      -->
+    <!-- ====================================== -->
+
+    <main>
+
+        <!-- Bouton retour et titre de la page -->
+        <div class="haut-de-page">
+
+            <a class="bouton-retour" href="accueil.html">
+                Retour
+            </a>
+
+            <div>
+                <h1>Mes documents</h1>
+
+                <p>
+                    Déposez ici les documents que votre médecin doit voir avant votre rendez-vous.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Deux colonnes : formulaire à gauche, documents envoyés à droite -->
+        <div class="colonnes-documents">
+
+
+            <!-- ================================== -->
+            <!-- FORMULAIRE D'ENVOI                 -->
+            <!-- ================================== -->
+
+            <section class="carte-document">
+
+                <h2>Ajouter un document</h2>
+
+                <!-- enctype="multipart/form-data" est obligatoire pour envoyer un fichier -->
+                <form action="index.php?cible=documents&amp;fonction=deposer"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    <!-- for="fichier" relie le texte au champ qui a id="fichier" -->
+                    <label for="fichier">Fichier (PDF, JPG ou PNG)</label>
+
+                    <!-- type="file" = bouton pour choisir un fichier -->
+                    <!-- accept = types de fichiers autorisés, required = obligatoire -->
+                    <input type="file"
+                           id="fichier"
+                           name="fichier"
+                           accept=".pdf,.jpg,.jpeg,.png"
+                           required>
+
+
+                    <label for="type">Type de document</label>
+
+                    <!-- liste déroulante -->
+                    <select id="type" name="type">
+                        <option>Ordonnance</option>
+                        <option>Résultat d’analyse</option>
+                        <option>Radio / imagerie</option>
+                        <option>Courrier d’un autre médecin</option>
+                        <option>Autre</option>
+                    </select>
+
+
+                    <label for="commentaire">Message pour le médecin (facultatif)</label>
+
+                    <!-- zone de texte sur plusieurs lignes -->
+                    <!-- placeholder = texte gris d'exemple -->
+                    <textarea id="commentaire"
+                              name="commentaire"
+                              rows="3"
+                              placeholder="Ex. : analyses demandées lors du dernier rendez-vous"></textarea>
+
+
+                    <button type="submit" class="bouton-envoyer">
+                        Envoyer le document
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- ================================== -->
+            <!-- DOCUMENTS DEJA ENVOYES             -->
+            <!-- ================================== -->
+
+            <section class="carte-document">
+
+                <h2>Documents envoyés</h2>
+
+                <ul class="liste-documents">
+
+                    <!-- Document 1 -->
+                    <li>
+                        <div>
+                            <span class="nom-fichier">ordonnance-novembre.pdf</span>
+                            <span class="infos-fichier">Envoyé le 28/11/2026 · 245 Ko</span>
+                        </div>
+                        <span class="type-fichier">Ordonnance</span>
+                    </li>
+
+                    <!-- Document 2 -->
+                    <li>
+                        <div>
+                            <span class="nom-fichier">prise-de-sang.pdf</span>
+                            <span class="infos-fichier">Envoyé le 02/12/2026 · 1,2 Mo</span>
+                        </div>
+                        <span class="type-fichier">Résultat d’analyse</span>
+                    </li>
+
+                    <!-- Document 3 -->
+                    <li>
+                        <div>
+                            <span class="nom-fichier">radio-genou.jpg</span>
+                            <span class="infos-fichier">Envoyé le 02/12/2026 · 830 Ko</span>
+                        </div>
+                        <span class="type-fichier">Radio / imagerie</span>
+                    </li>
+
+                </ul>
+
+            </section>
+
+        </div>
+
+
+        <!-- Message d'information sous les colonnes -->
+        <p class="information-documents">
+            Seul votre médecin peut voir vos documents. Taille maximale : 5 Mo par fichier.
+        </p>
+
+    </main>
+
+
+    <!-- ====================================== -->
+    <!-- FOOTER                                 -->
+    <!-- ====================================== -->
+
+    <footer>
+
+        <!-- Liens utiles, séparés par des points (classe separateur) -->
+        <nav aria-label="Liens utiles">
+
+            <ul>
+                <li><a href="faq.html">FAQ</a></li>
+                <li class="separateur">·</li>
+                <li><a href="cgu.html">Conditions générales d’utilisation</a></li>
+                <li class="separateur">·</li>
+                <li><a href="mentions-legales.html">Mentions légales</a></li>
+            </ul>
+
+        </nav>
+
+        <!-- Nom de la page actuelle, à droite -->
+        <p>Mes documents</p>
+
+    </footer>
+
+</body>
+</html>
