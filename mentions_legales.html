@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Mentions légales – Medigo</title>
+
+    <!-- La seule feuille de style de cette page (elle contient déjà les styles communs du groupe) -->
+    <link rel="stylesheet" href="./css/mentions_legales.css">
+</head>
+
+<!-- Page obligatoire sur un site : qui fait le site, où il est hébergé, les données personnelles, et les conditions d'utilisation. -->
+
+<body>
+
+    <!-- ====================================== -->
+    <!-- HEADER : LOGO, MENU ET ZONE DE DROITE  -->
+    <!-- ====================================== -->
+
+    <header>
+
+        <!-- Logo Medigo, cliquable pour revenir à la page de départ de cet espace -->
+        <a class="logo" href="index.php">
+            <img src="images/logo-medigo-blanc.svg" alt="Medigo">
+        </a>
+
+        <!-- Menu de navigation : aria-current="page" indique la page où l'on se trouve -->
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="index.php">Accueil</a></li>
+                <li><a href="faq.php">FAQ</a></li>
+                <li><a href="contact.php">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Accès aux paramètres, à droite -->
+        <a class="parametres" href="parametres.html">Paramètres</a>
+
+    </header>
+
+
+    <!-- ====================================== -->
+    <!-- CONTENU PRINCIPAL                      -->
+    <!-- ====================================== -->
+
+    <main>
+
+        <h1>Mentions légales et CGU</h1>
+
+        <p class="sous-titre">Dernière mise à jour : 17 décembre 2026</p>
+
+        <!-- Sommaire : chaque lien saute à la partie qui a le même id (#editeur, #cgu...) -->
+        <nav class="carte sommaire" aria-label="Sommaire">
+            <h2>Sommaire</h2>
+            <ol>
+                <li><a href="#editeur">Éditeur du site</a></li>
+                <li><a href="#hebergement">Hébergement</a></li>
+                <li><a href="#donnees">Données personnelles</a></li>
+                <li><a href="#cookies">Cookies</a></li>
+                <li><a href="#cgu">Conditions générales d’utilisation</a></li>
+            </ol>
+        </nav>
+
+        <!-- <article> = un texte qui se lit tout seul -->
+        <article class="carte texte-legal">
+
+            <h2 id="editeur">1. Éditeur du site</h2>
+            <p>Medigo est un projet scolaire réalisé par un groupe de six étudiants. Toutes les personnes et tous les centres présentés sur le site sont fictifs.</p>
+            <p>Contact : <a href="contact.php">formulaire de contact</a>.</p>
+
+            <h2 id="hebergement">2. Hébergement</h2>
+            <p>Pendant le projet, le site est hébergé sur l’ordinateur d’un membre du groupe (serveur local XAMPP). Il n’est pas accessible sur Internet.</p>
+
+            <h2 id="donnees">3. Données personnelles</h2>
+            <p>Medigo enregistre seulement ce qui sert à l’accueil des patients : nom, prénom, date de naissance, e-mail ou téléphone, heures de passage et documents déposés.</p>
+            <p>Les données de santé sont des données sensibles (RGPD, article 9). Seuls les médecins du groupe peuvent voir les documents d’un patient. L’historique des passages est supprimé au bout d’un an.</p>
+            <p>Vous pouvez demander à voir, corriger ou supprimer vos données en écrivant au secrétariat de votre centre.</p>
+
+            <h2 id="cookies">4. Cookies</h2>
+            <p>Le site utilise un seul cookie, nécessaire pour rester connecté (cookie de session). Il est supprimé à la déconnexion, ou après 45 secondes sans activité sur la borne.</p>
+
+            <h2 id="cgu">5. Conditions générales d’utilisation</h2>
+            <p>La borne sert à signaler votre arrivée et à rejoindre la file d’attente de votre médecin. Elle ne remplace pas une prise de rendez-vous et ne sert pas aux urgences : en cas d’urgence, appelez le 15.</p>
+            <p>La place affichée dans la file est indicative : le médecin peut recevoir un patient avant un autre selon les besoins.</p>
+            <p>Chaque utilisateur est responsable des documents qu’il dépose et de la confidentialité de son mot de passe.</p>
+
+        </article>
+    </main>
+
+
+    <!-- ====================================== -->
+    <!-- FOOTER                                 -->
+    <!-- ====================================== -->
+
+    <footer>
+
+        <nav aria-label="Liens utiles">
+            <ul>
+                <li><a href="faq.php">FAQ</a></li>
+                <li class="separateur">·</li>
+                <li><a href="mentions_legales.html#cgu">Conditions générales d’utilisation</a></li>
+                <li class="separateur">·</li>
+                <li><a href="mentions_legales.html">Mentions légales</a></li>
+            </ul>
+        </nav>
+
+        <!-- Nom de la page actuelle, à droite -->
+        <p>Mentions légales</p>
+
+    </footer>
+
+</body>
+</html>

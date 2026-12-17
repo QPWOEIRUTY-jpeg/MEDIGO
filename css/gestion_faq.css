@@ -1,0 +1,937 @@
+/* ========================================= */
+/* FEUILLE DE STYLE : GESTION DE LA FAQ      */
+/* ========================================= */
+/* Ce fichier est le SEUL CSS de gestion_faq.html.
+   Partie A : les règles communes, copiées de style.css
+   (pour que toutes les pages du groupe se ressemblent).
+   Partie B : B1 = briques communes aux nouvelles pages,
+              B2 = règles propres à cette page. */
+
+/* ######################################### */
+/* PARTIE A : COPIÉ DE style.css             */
+/* ######################################### */
+
+
+/* ========================================= */
+/* A1. STYLE GENERAL DE LA PAGE              */
+/* ========================================= */
+
+body {
+
+    margin: 0;
+    /* Supprime les marges extérieures du navigateur. */
+
+    font-family: "Inter", Arial, sans-serif;
+    /* Définit Inter comme police principale du texte. */
+
+    color: #19296B;
+    /* Définit la couleur bleu foncé du texte. */
+
+    background-color: #FFFFFF;
+    /* Définit un fond blanc pour la page. */
+
+    min-height: 100vh;
+    /* Donne à la page une hauteur minimale égale à celle de l'écran. */
+
+    display: flex;
+    /* Active le modèle Flexbox. */
+
+    flex-direction: column;
+    /* Place le header, le main et le footer verticalement. */
+}
+
+
+/* Police des titres */
+
+h1, h2, h3 {
+
+    font-family: "Lato", Arial, sans-serif;
+    /* Définit Lato comme police des titres. */
+}
+
+
+/* ========================================= */
+/* A2. LES LIENS                             */
+/* ========================================= */
+
+a {
+
+    color: #19296B;
+    /* Affiche les liens en bleu foncé. */
+
+    text-decoration: none;
+    /* Supprime le soulignement des liens au repos. */
+}
+
+a:hover {
+
+    text-decoration: underline;
+    /* Souligne les liens lorsque la souris les survole. */
+}
+
+
+/* ========================================= */
+/* A3. LE HEADER                             */
+/* ========================================= */
+
+header {
+
+    height: 70px;
+    /* Définit la hauteur du header. */
+
+    width: 100%;
+    /* Le header occupe toute la largeur de l'écran. */
+
+    position: fixed;
+    /* Maintient le header en haut de l'écran. */
+
+    top: 0;
+    /* Place le header tout en haut. */
+
+    left: 0;
+    /* Place le header contre le bord gauche. */
+
+    background-color: #19296B;
+    /* Définit le fond bleu foncé du header. */
+
+    color: #FFFFFF;
+    /* Affiche le texte du header en blanc. */
+
+    display: grid;
+    /* Active le modèle Grid. */
+
+    grid-template-columns: 1fr 3fr 1fr;
+    /* Crée trois colonnes avec un menu central plus large. */
+
+    align-items: center;
+    /* Centre verticalement les éléments du header. */
+}
+
+
+/* Les liens du header */
+
+header a {
+
+    color: #FFFFFF;
+    /* Affiche les liens du header en blanc. */
+
+    text-decoration: none;
+    /* Supprime le soulignement des liens au repos. */
+}
+
+header a:hover {
+
+    text-decoration: underline;
+    /* Souligne les liens du header au survol. */
+}
+
+
+/* Le logo Medigo */
+
+.logo {
+
+    font-family: "Lato", Arial, sans-serif;
+    /* Utilise Lato pour le logo textuel. */
+
+    font-size: 30px;
+    /* Définit la taille du logo textuel. */
+
+    font-weight: bold;
+    /* Affiche le logo textuel en gras. */
+
+    margin-left: 40px;
+    /* Crée un espace entre le logo et le bord gauche. */
+}
+
+
+/* L'image du logo Medigo */
+
+.logo img {
+
+    width: 120px;
+    /* Définit la largeur du logo. */
+
+    height: auto;
+    /* Conserve les proportions de l'image. */
+}
+
+
+/* Le menu central */
+
+header nav {
+
+    width: 100%;
+    /* Le menu occupe toute la largeur de sa colonne. */
+}
+
+header nav ul {
+
+    display: flex;
+    /* Place les liens du menu sur une même ligne. */
+
+    justify-content: center;
+    /* Centre horizontalement les liens du menu. */
+
+    align-items: center;
+    /* Centre verticalement les liens du menu. */
+
+    gap: 20px;
+    /* Ajoute 20 pixels entre les liens. */
+
+    list-style-type: none;
+    /* Supprime les puces de la liste. */
+
+    padding: 0;
+    /* Supprime les marges intérieures de la liste. */
+
+    margin: 0;
+    /* Supprime les marges extérieures de la liste. */
+
+    font-size: 16px;
+    /* Définit la taille du texte du menu. */
+
+    font-weight: bold;
+    /* Affiche les liens du menu central en gras. */
+}
+
+
+/* Le lien Paramètres */
+
+.parametres {
+
+    justify-self: end;
+    /* Place le lien à droite de sa colonne. */
+
+    margin-right: 40px;
+    /* Laisse 40 pixels entre le lien et le bord droit. */
+
+    font-size: 16px;
+    /* Définit la taille du texte. */
+
+    font-weight: normal;
+    /* Affiche Paramètres sans mettre le texte en gras. */
+}
+
+
+/* ========================================= */
+/* A4. LE CONTENU PRINCIPAL                  */
+/* ========================================= */
+
+main {
+
+    flex-grow: 1;
+    /* Permet au contenu principal d'occuper l'espace disponible. */
+
+    margin-top: 70px;
+    /* Empêche le header fixe de masquer le contenu. */
+
+    width: 100%;
+    /* Utilise toute la largeur disponible. */
+
+    padding: 35px 7%;
+    /* Ajoute des marges intérieures autour du contenu. */
+
+    box-sizing: border-box;
+    /* Inclut les marges intérieures dans la largeur totale. */
+
+    background: linear-gradient(180deg, #D6EDFF, #FFFFFF 65%);
+    /* Crée un dégradé du bleu ciel vers le blanc. */
+}
+
+
+/* Le titre principal */
+
+h1 {
+
+    font-size: 48px;
+    /* Définit la taille du titre principal. */
+
+    font-weight: bold;
+    /* Affiche le titre en gras. */
+
+    margin: 0;
+    /* Supprime les marges par défaut du titre. */
+}
+
+
+/* Les paragraphes du contenu principal */
+
+main p {
+
+    font-size: 22px;
+    /* Définit la taille du texte. */
+
+    margin-top: 15px;
+    /* Ajoute un espace au-dessus du paragraphe. */
+}
+
+
+/* ========================================= */
+/* A5. LE FOOTER                             */
+/* ========================================= */
+
+footer {
+
+    height: 40px;
+    /* Définit la hauteur du footer. */
+
+    background-color: #19296B;
+    /* Définit un fond bleu foncé identique au header. */
+
+    color: #FFFFFF;
+    /* Affiche le texte du footer en blanc. */
+
+    display: flex;
+    /* Place les éléments du footer sur une même ligne. */
+
+    justify-content: space-between;
+    /* Sépare les liens de gauche et le nom de la page à droite. */
+
+    align-items: center;
+    /* Centre verticalement les éléments du footer. */
+
+    padding: 0 40px 0 7%;
+    /* Définit les espacements intérieurs du footer. */
+
+    font-size: 13px;
+    /* Définit la taille du texte du footer. */
+}
+
+
+/* Les liens du footer */
+
+footer a {
+
+    color: #FFFFFF;
+    /* Affiche les liens du footer en blanc. */
+
+    text-decoration: none;
+    /* Supprime le soulignement des liens au repos. */
+}
+
+footer a:hover {
+
+    text-decoration: underline;
+    /* Souligne les liens du footer au survol. */
+}
+
+
+/* Organisation des liens du footer */
+
+footer nav ul {
+
+    display: flex;
+    /* Place les liens et les points sur une même ligne. */
+
+    align-items: center;
+    /* Centre verticalement les éléments. */
+
+    gap: 10px;
+    /* Ajoute un espace entre les liens et les points. */
+
+    list-style-type: none;
+    /* Supprime les puces automatiques de la liste. */
+
+    margin: 0;
+    /* Supprime les marges extérieures de la liste. */
+
+    padding: 0;
+    /* Supprime les marges intérieures de la liste. */
+}
+
+
+/* Les points de séparation */
+
+.separateur {
+
+    color: #FFFFFF;
+    /* Affiche les points en blanc. */
+
+    font-size: 18px;
+    /* Rend les points suffisamment visibles. */
+
+    font-weight: bold;
+    /* Affiche les points en gras. */
+}
+
+
+/* Le nom de la page dans le footer */
+
+footer p {
+
+    margin: 0;
+    /* Supprime les marges par défaut du paragraphe. */
+}
+
+
+/* ========================================= */
+/* A6. ACCESSIBILITE                         */
+/* ========================================= */
+
+a:focus-visible {
+
+    outline: 3px solid #19296B;
+    /* Affiche un contour bleu lors de la navigation au clavier. */
+
+    outline-offset: 3px;
+    /* Éloigne le contour du texte. */
+}
+
+header a:focus-visible,
+footer a:focus-visible {
+
+    outline: 3px solid #FFFFFF;
+    /* Affiche un contour blanc sur les fonds bleus. */
+}
+
+
+
+
+/* Texte caché à l'écran mais lu par les lecteurs d'écran */
+
+.cache {
+
+    position: absolute;
+    /* Sort le texte du flux de la page. */
+
+    width: 1px;
+    /* Le réduit à 1 pixel. */
+
+    height: 1px;
+    /* Le réduit à 1 pixel. */
+
+    overflow: hidden;
+    /* Cache ce qui dépasse. */
+
+    clip: rect(0 0 0 0);
+    /* Le rend invisible. */
+}
+
+
+/* ######################################### */
+/* PARTIE B : PROPRE AUX PAGES MEDECIN/ADMIN */
+/* ######################################### */
+/* B1 = les "briques" réutilisées sur les nouvelles pages
+   (cartes, boutons, champs, tableaux, pastilles).
+   B2 = ce qui ne sert qu'à cette page. */
+
+
+/* ========================================= */
+/* B1. LE HAUT DE PAGE A DROITE              */
+/* ========================================= */
+
+/* Zone à droite du header : choix du centre + déconnexion */
+
+.zone-droite {
+
+    justify-self: end;
+    /* Colle la zone contre le bord droit. */
+
+    margin-right: 40px;
+    /* Laisse 40 pixels avant le bord de l'écran. */
+
+    display: flex;
+    /* Place les éléments sur une ligne. */
+
+    align-items: center;
+    /* Centre verticalement. */
+
+    gap: 15px;
+    /* Espace entre les éléments. */
+}
+
+
+/* La liste déroulante du centre, dans le header bleu */
+
+.zone-droite select {
+
+    padding: 5px 8px;
+    /* Espace dans la liste. */
+
+    border: 1px solid #FFFFFF;
+    /* Bordure blanche, visible sur le bleu. */
+
+    border-radius: 8px;
+    /* Coins arrondis. */
+
+    background-color: #19296B;
+    /* Même fond que le header. */
+
+    color: #FFFFFF;
+    /* Texte blanc. */
+
+    font-family: "Inter", Arial, sans-serif;
+    /* Police du texte. */
+}
+
+
+/* ========================================= */
+/* B1. LE TITRE DE LA PAGE                   */
+/* ========================================= */
+
+/* Petit texte sous le titre */
+
+main .sous-titre {
+
+    font-size: 20px;
+    /* Un peu plus petit que le texte normal du site. */
+
+    margin: 10px 0 30px 0;
+    /* Espace sous le texte avant le contenu. */
+}
+
+
+/* ========================================= */
+/* B1. LES CARTES                            */
+/* ========================================= */
+
+.carte {
+
+    background-color: #FFFFFF;
+    /* Fond blanc. */
+
+    border: 1px solid rgba(25, 41, 107, 0.35);
+    /* Fine bordure bleue semi-transparente (comme le reste du site). */
+
+    border-radius: 12px;
+    /* Coins arrondis. */
+
+    padding: 25px;
+    /* Espace entre le contenu et la bordure. */
+
+    margin-bottom: 20px;
+    /* Espace sous chaque carte. */
+}
+
+.carte h2 {
+
+    font-size: 24px;
+    /* Taille des titres de carte. */
+
+    margin-top: 0;
+    /* Pas d'espace au-dessus du titre. */
+}
+
+
+/* ========================================= */
+/* B1. LES BOUTONS                           */
+/* ========================================= */
+
+/* Bouton normal : contour bleu, fond blanc */
+
+.bouton {
+
+    display: inline-block;
+    /* Un lien <a> peut avoir une taille comme un bouton. */
+
+    padding: 8px 16px;
+    /* Espace autour du texte. */
+
+    border: 1px solid #19296B;
+    /* Bordure bleu foncé. */
+
+    border-radius: 12px;
+    /* Coins arrondis. */
+
+    background-color: #FFFFFF;
+    /* Fond blanc. */
+
+    color: #19296B;
+    /* Texte bleu foncé. */
+
+    font-family: "Inter", Arial, sans-serif;
+    /* Police du texte. */
+
+    font-size: 15px;
+    /* Taille du texte. */
+
+    font-weight: bold;
+    /* Texte en gras. */
+
+    cursor: pointer;
+    /* Main au survol. */
+}
+
+.bouton:hover {
+
+    background-color: #D6EDFF;
+    /* Fond bleu ciel au survol. */
+
+    text-decoration: none;
+    /* Pas de soulignement sur un bouton. */
+}
+
+
+/* Bouton principal : l'action la plus importante, fond bleu foncé */
+
+.bouton.principal {
+
+    background-color: #19296B;
+    /* Fond bleu foncé. */
+
+    color: #FFFFFF;
+    /* Texte blanc. */
+}
+
+.bouton.principal:hover {
+
+    background-color: #0F1A47;
+    /* Encore plus foncé au survol. */
+}
+
+
+/* Bouton danger : supprimer, désactiver */
+
+.bouton.danger {
+
+    border-color: #B03A2E;
+    /* Bordure rouge. */
+
+    color: #B03A2E;
+    /* Texte rouge. */
+}
+
+
+/* ========================================= */
+/* B1. LES FORMULAIRES                       */
+/* ========================================= */
+
+/* Les champs les uns sous les autres */
+
+.formulaire {
+
+    display: flex;
+    /* Active Flexbox. */
+
+    flex-direction: column;
+    /* Empile les champs. */
+
+    gap: 8px;
+    /* Petit espace entre les éléments. */
+}
+
+.formulaire label {
+
+    font-weight: bold;
+    /* Texte au-dessus du champ en gras. */
+
+    margin-top: 8px;
+    /* Espace au-dessus. */
+}
+
+/* Tous les champs de saisie du site nouvelle version */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"],
+input[type="search"],
+input[type="number"],
+input[type="file"],
+select,
+textarea {
+
+    padding: 10px;
+    /* Espace dans le champ. */
+
+    border: 1px solid rgba(25, 41, 107, 0.35);
+    /* Même bordure que les cartes. */
+
+    border-radius: 8px;
+    /* Coins arrondis. */
+
+    font-family: "Inter", Arial, sans-serif;
+    /* Même police que le texte. */
+
+    font-size: 16px;
+    /* Taille du texte. */
+
+    color: #19296B;
+    /* Texte bleu foncé. */
+
+    background-color: #FFFFFF;
+    /* Fond blanc. */
+}
+
+
+/* Barre au-dessus d'un tableau : recherche + filtres */
+
+.barre-outils {
+
+    display: flex;
+    /* Les éléments sur une ligne. */
+
+    flex-wrap: wrap;
+    /* Passent à la ligne si l'écran est petit. */
+
+    align-items: center;
+    /* Centre verticalement. */
+
+    gap: 10px;
+    /* Espace entre les éléments. */
+
+    margin-bottom: 20px;
+    /* Espace sous la barre. */
+}
+
+.barre-outils input[type="search"] {
+
+    flex-grow: 1;
+    /* La recherche prend toute la place libre. */
+
+    min-width: 200px;
+    /* Mais jamais moins de 200 pixels. */
+}
+
+
+/* ========================================= */
+/* B1. LES TABLEAUX                          */
+/* ========================================= */
+
+.tableau {
+
+    width: 100%;
+    /* Le tableau prend toute la largeur de la carte. */
+
+    border-collapse: collapse;
+    /* Les bordures des cases se collent (pas de double trait). */
+
+    font-size: 16px;
+    /* Taille du texte. */
+}
+
+.tableau th {
+
+    text-align: left;
+    /* Titres de colonnes alignés à gauche. */
+
+    font-family: "Lato", Arial, sans-serif;
+    /* Même police que les titres. */
+
+    padding: 10px;
+    /* Espace dans la case. */
+
+    border-bottom: 2px solid #19296B;
+    /* Trait épais sous les titres. */
+}
+
+.tableau td {
+
+    padding: 12px 10px;
+    /* Espace dans la case. */
+
+    border-bottom: 1px solid rgba(25, 41, 107, 0.2);
+    /* Trait fin entre deux lignes. */
+}
+
+.tableau tr:last-child td {
+
+    border-bottom: none;
+    /* Pas de trait sous la dernière ligne. */
+}
+
+
+/* ========================================= */
+/* B1. LES PASTILLES DE STATUT               */
+/* ========================================= */
+
+/* Forme commune : une petite "pilule" colorée */
+
+.pastille {
+
+    display: inline-block;
+    /* Permet d'avoir un fond et des marges. */
+
+    padding: 3px 12px;
+    /* Espace autour du texte. */
+
+    border-radius: 20px;
+    /* Forme de pilule. */
+
+    font-size: 14px;
+    /* Petit texte. */
+
+    font-weight: bold;
+    /* En gras. */
+
+    white-space: nowrap;
+    /* Ne se coupe pas sur deux lignes. */
+}
+
+/* Une couleur par statut */
+
+.pastille.attente {
+
+    background-color: #FDEBD0;
+    /* Fond orange clair. */
+
+    color: #9C5700;
+    /* Texte orange foncé. */
+}
+
+.pastille.consultation {
+
+    background-color: #D6EDFF;
+    /* Fond bleu ciel. */
+
+    color: #19296B;
+    /* Texte bleu foncé. */
+}
+
+.pastille.vu {
+
+    background-color: #E8F3E8;
+    /* Fond vert clair. */
+
+    color: #2F6A2F;
+    /* Texte vert foncé. */
+}
+
+.pastille.inactif {
+
+    background-color: #ECECEC;
+    /* Fond gris clair. */
+
+    color: #555555;
+    /* Texte gris foncé. */
+}
+
+
+/* ========================================= */
+/* B1. TELEPHONE (écran de moins de 760 px)  */
+/* ========================================= */
+
+@media (max-width: 760px) {
+
+    .tableau {
+
+        font-size: 14px;
+        /* Texte un peu plus petit pour que le tableau tienne. */
+    }
+}
+
+
+/* ========================================= */
+/* B2. PROPRE A CETTE PAGE                   */
+/* ========================================= */
+
+/* La liste des questions : on enlève les numéros automatiques */
+/* (on affiche nos propres numéros dans un rond) */
+
+.liste-questions {
+
+    list-style-type: none;
+    /* Pas de numéros automatiques. */
+
+    margin: 0;
+    /* Pas de marge. */
+
+    padding: 0;
+    /* Pas de marge intérieure. */
+}
+
+/* Une question : numéro, texte, boutons sur une ligne */
+
+.question {
+
+    display: flex;
+    /* Sur une ligne. */
+
+    align-items: flex-start;
+    /* Alignés en haut. */
+
+    gap: 20px;
+    /* Espace entre les trois parties. */
+}
+
+/* Le numéro dans un rond bleu */
+
+.ordre {
+
+    flex-shrink: 0;
+    /* Le rond ne rétrécit jamais. */
+
+    width: 36px;
+    /* Taille du rond. */
+
+    height: 36px;
+    /* Taille du rond. */
+
+    border-radius: 50%;
+    /* Rond. */
+
+    background-color: #19296B;
+    /* Bleu foncé. */
+
+    color: #FFFFFF;
+    /* Chiffre blanc. */
+
+    display: flex;
+    /* Pour centrer le chiffre. */
+
+    justify-content: center;
+    /* Centré horizontalement. */
+
+    align-items: center;
+    /* Centré verticalement. */
+
+    font-weight: bold;
+    /* En gras. */
+}
+
+/* Le texte prend toute la place du milieu */
+
+.contenu-question {
+
+    flex-grow: 1;
+    /* Prend la place libre. */
+}
+
+.contenu-question h3 {
+
+    margin: 0 0 8px 0;
+    /* Espace sous la question. */
+
+    font-size: 20px;
+    /* Taille de la question. */
+}
+
+main .contenu-question p {
+
+    margin: 0;
+    /* Pas de marge. */
+
+    font-size: 16px;
+    /* Taille de la réponse. */
+}
+
+/* Les deux boutons */
+
+.actions {
+
+    display: flex;
+    /* Côte à côte. */
+
+    gap: 8px;
+    /* Espace entre eux. */
+}
+
+/* Case du numéro : petite */
+
+.petit-champ {
+
+    width: 100px;
+    /* Pas besoin d'une grande case pour un chiffre. */
+}
+
+
+/* Sur téléphone : les boutons passent sous le texte */
+
+@media (max-width: 760px) {
+
+    .question {
+        flex-wrap: wrap;
+        /* Les éléments passent à la ligne. */
+    }
+}

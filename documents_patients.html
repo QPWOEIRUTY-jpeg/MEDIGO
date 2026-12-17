@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Documents patients – Medigo</title>
+
+    <!-- La seule feuille de style de cette page (elle contient déjà les styles communs du groupe) -->
+    <link rel="stylesheet" href="./css/documents_patients.css">
+</head>
+
+<!-- Page où le médecin consulte les documents des patients, et peut en ajouter. -->
+
+<body>
+
+    <!-- ====================================== -->
+    <!-- HEADER : LOGO, MENU ET ZONE DE DROITE  -->
+    <!-- ====================================== -->
+
+    <header>
+
+        <!-- Logo Medigo, cliquable pour revenir à la page de départ de cet espace -->
+        <a class="logo" href="salle_attente.html">
+            <img src="images/logo-medigo-blanc.svg" alt="Medigo">
+        </a>
+
+        <!-- Menu de navigation : aria-current="page" indique la page où l'on se trouve -->
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="salle_attente.html">Salle d'attente</a></li>
+                <li><a href="appeler-patient.php">Appeler</a></li>
+                <li><a href="documents_patients.html" aria-current="page">Documents</a></li>
+                <li><a href="historique_medecin.html">Historique</a></li>
+                <li><a href="Ghalia/chiffres.html">Chiffres</a></li>
+            </ul>
+        </nav>
+
+        <!-- A droite : le médecin connecté et le bouton pour se déconnecter -->
+        <div class="zone-droite">
+            <span>Dr Karim Benali</span>
+            <a href="connexion_pro.html">Déconnexion</a>
+        </div>
+
+    </header>
+
+
+    <!-- ====================================== -->
+    <!-- CONTENU PRINCIPAL                      -->
+    <!-- ====================================== -->
+
+    <main>
+
+        <h1>Documents patients</h1>
+
+        <p class="sous-titre">Les documents déposés par les patients du groupe, et ceux que vous leur ajoutez.</p>
+
+        <!-- Deux colonnes : à gauche la liste des patients, à droite le patient choisi -->
+        <div class="colonnes">
+
+            <!-- ================================== -->
+            <!-- COLONNE GAUCHE : CHOIX DU PATIENT  -->
+            <!-- ================================== -->
+
+            <section class="carte">
+
+                <h2>Patients</h2>
+
+                <form class="barre-outils" action="documents_patients.html" method="get">
+                    <label for="recherche" class="cache">Rechercher un patient</label>
+                    <input type="search" id="recherche" name="recherche" placeholder="Nom ou prénom">
+                </form>
+
+                <!-- class="choisi" = le patient affiché à droite -->
+                <ul class="liste-patients">
+                    <li><a href="#" class="choisi">Lucas Durand <span>3 documents</span></a></li>
+                    <li><a href="#">Emma Moreau <span>1 document</span></a></li>
+                    <li><a href="#">Mohamed Ali <span>0 document</span></a></li>
+                    <li><a href="#">Léa Roux <span>0 document</span></a></li>
+                </ul>
+
+            </section>
+
+
+            <!-- ================================== -->
+            <!-- COLONNE DROITE : SES DOCUMENTS     -->
+            <!-- ================================== -->
+
+            <div>
+
+                <section class="carte">
+
+                    <h2>Lucas Durand</h2>
+
+                    <p class="infos-patient">Né le 12/04/1998 · 06 11 22 33 44</p>
+
+                    <table class="tableau">
+                        <thead>
+                            <tr>
+                                <th>Document</th>
+                                <th>Type</th>
+                                <th>Déposé par</th>
+                                <th>Date</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Résultats prise de sang</td>
+                                <td><span class="pastille consultation">Analyse</span></td>
+                                <td>Le patient</td>
+                                <td>02/12/2026</td>
+                                <td><a class="bouton" href="#">Ouvrir</a></td>
+                            </tr>
+                            <tr>
+                                <td>Radio du genou</td>
+                                <td><span class="pastille consultation">Imagerie</span></td>
+                                <td>Le patient</td>
+                                <td>02/12/2026</td>
+                                <td><a class="bouton" href="#">Ouvrir</a></td>
+                            </tr>
+                            <tr>
+                                <td>Ordonnance angine</td>
+                                <td><span class="pastille consultation">Ordonnance</span></td>
+                                <td>Dr Benali</td>
+                                <td>28/11/2026</td>
+                                <td><a class="bouton" href="#">Ouvrir</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </section>
+
+
+                <!-- Le médecin peut aussi déposer un document pour ce patient -->
+                <section class="carte">
+
+                    <h2>Ajouter un document pour ce patient</h2>
+
+                    <!-- enctype="multipart/form-data" est obligatoire pour envoyer un fichier -->
+                    <form class="formulaire" action="index.php?cible=documents&amp;fonction=deposer_medecin" method="post" enctype="multipart/form-data">
+
+                        <label for="fichier">Fichier (PDF, JPG ou PNG)</label>
+                        <input type="file" id="fichier" name="fichier" accept=".pdf,.jpg,.jpeg,.png" required>
+
+                        <label for="type">Type de document</label>
+                        <select id="type" name="type">
+                            <option>Ordonnance</option>
+                            <option>Certificat</option>
+                            <option>Compte rendu</option>
+                            <option>Autre</option>
+                        </select>
+
+                        <div>
+                            <button type="submit" class="bouton principal">Ajouter le document</button>
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+        </div>
+    </main>
+
+
+    <!-- ====================================== -->
+    <!-- FOOTER                                 -->
+    <!-- ====================================== -->
+
+    <footer>
+
+        <nav aria-label="Liens utiles">
+            <ul>
+                <li><a href="faq.php">FAQ</a></li>
+                <li class="separateur">·</li>
+                <li><a href="mentions_legales.html#cgu">Conditions générales d’utilisation</a></li>
+                <li class="separateur">·</li>
+                <li><a href="mentions_legales.html">Mentions légales</a></li>
+            </ul>
+        </nav>
+
+        <!-- Nom de la page actuelle, à droite -->
+        <p>Documents patients</p>
+
+    </footer>
+
+</body>
+</html>

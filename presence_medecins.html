@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Présence des médecins – Medigo</title>
+
+    <!-- La seule feuille de style de cette page (elle contient déjà les styles communs du groupe) -->
+    <link rel="stylesheet" href="./css/presence_medecins.css">
+</head>
+
+<!-- Page où le secrétariat (admin) indique chaque matin quels médecins sont présents. -->
+
+<body>
+
+    <!-- ====================================== -->
+    <!-- HEADER : LOGO, MENU ET ZONE DE DROITE  -->
+    <!-- ====================================== -->
+
+    <header>
+
+        <!-- Logo Medigo, cliquable pour revenir à la page de départ de cet espace -->
+        <a class="logo" href="presence_medecins.html">
+            <img src="images/logo-medigo-blanc.svg" alt="Medigo">
+        </a>
+
+        <!-- Menu de navigation : aria-current="page" indique la page où l'on se trouve -->
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="presence_medecins.html" aria-current="page">Présence</a></li>
+                <li><a href="gestion_comptes.html">Comptes</a></li>
+                <li><a href="centres_salles.html">Centres et salles</a></li>
+                <li><a href="gestion_faq.html">FAQ</a></li>
+            </ul>
+        </nav>
+
+        <!-- A droite : choix du centre affiché + déconnexion -->
+        <!-- L'admin gère tous les centres du groupe : il choisit lequel il regarde -->
+        <div class="zone-droite">
+            <label for="centre" class="cache">Centre affiché</label>
+            <select id="centre" name="centre">
+                <option>Centre Nord</option>
+                <option>Centre Sud</option>
+            </select>
+            <a href="connexion_pro.html">Déconnexion</a>
+        </div>
+
+    </header>
+
+
+    <!-- ====================================== -->
+    <!-- CONTENU PRINCIPAL                      -->
+    <!-- ====================================== -->
+
+    <main>
+
+        <h1>Présence des médecins</h1>
+
+        <p class="sous-titre">Jeudi 18 décembre 2026 · Seuls les médecins présents s'affichent sur la borne.</p>
+
+        <section class="carte">
+
+            <!-- Un seul formulaire pour tout le tableau : on coche, puis on enregistre une fois -->
+            <form action="index.php?cible=presence&amp;fonction=enregistrer" method="post">
+
+                <table class="tableau">
+                    <thead>
+                        <tr>
+                            <th>Médecin</th>
+                            <th>Spécialité</th>
+                            <th>Salle d'attente</th>
+                            <th>Bureau</th>
+                            <th>Présent aujourd'hui</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>Dr Karim Benali</strong></td>
+                        <td>Médecine générale</td>
+                        <td>Salle d'attente A</td>
+                        <td>Bureau 3</td>
+                        <td>
+                            <!-- L'interrupteur est une case à cocher déguisée par le CSS -->
+                            <label class="interrupteur">
+                                <input type="checkbox" name="presents[]" value="2" checked>
+                                <span class="glissiere"></span>
+                                <span class="texte-presence"></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dr Sophie Lefèvre</strong></td>
+                        <td>Pédiatrie</td>
+                        <td>Salle d'attente B</td>
+                        <td>Bureau 8</td>
+                        <td>
+                            <!-- L'interrupteur est une case à cocher déguisée par le CSS -->
+                            <label class="interrupteur">
+                                <input type="checkbox" name="presents[]" value="3" checked>
+                                <span class="glissiere"></span>
+                                <span class="texte-presence"></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dr Paul Garcia</strong></td>
+                        <td>Dermatologie</td>
+                        <td>Salle d'attente B</td>
+                        <td>Bureau 9</td>
+                        <td>
+                            <!-- L'interrupteur est une case à cocher déguisée par le CSS -->
+                            <label class="interrupteur">
+                                <input type="checkbox" name="presents[]" value="4">
+                                <span class="glissiere"></span>
+                                <span class="texte-presence"></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dr Thomas Nguyen</strong></td>
+                        <td>Cardiologie</td>
+                        <td>Salle d'attente A</td>
+                        <td>Bureau 1</td>
+                        <td>
+                            <!-- L'interrupteur est une case à cocher déguisée par le CSS -->
+                            <label class="interrupteur">
+                                <input type="checkbox" name="presents[]" value="5" checked>
+                                <span class="glissiere"></span>
+                                <span class="texte-presence"></span>
+                            </label>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="bas-formulaire">
+                    <button type="submit" class="bouton principal">Enregistrer la présence</button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <p class="note">Chaque nuit, tous les médecins repassent à « absent ». Le secrétariat refait la liste le matin.</p>
+    </main>
+
+
+    <!-- ====================================== -->
+    <!-- FOOTER                                 -->
+    <!-- ====================================== -->
+
+    <footer>
+
+        <nav aria-label="Liens utiles">
+            <ul>
+                <li><a href="faq.php">FAQ</a></li>
+                <li class="separateur">·</li>
+                <li><a href="mentions_legales.html#cgu">Conditions générales d’utilisation</a></li>
+                <li class="separateur">·</li>
+                <li><a href="mentions_legales.html">Mentions légales</a></li>
+            </ul>
+        </nav>
+
+        <!-- Nom de la page actuelle, à droite -->
+        <p>Présence des médecins</p>
+
+    </footer>
+
+</body>
+</html>
