@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Centres et salles – Medigo</title>
+
+    <!-- La seule feuille de style de cette page (elle contient déjà les styles communs du groupe) -->
+    <link rel="stylesheet" href="./css/centres_salles.css">
+</head>
+
+<!-- Page où l'admin gère les centres du groupe et leurs salles (attente et consultation). -->
+
+<body>
+
+    <!-- ====================================== -->
+    <!-- HEADER : LOGO, MENU ET ZONE DE DROITE  -->
+    <!-- ====================================== -->
+
+    <header>
+
+        <!-- Logo Medigo, cliquable pour revenir à la page de départ de cet espace -->
+        <a class="logo" href="presence_medecins.html">
+            <img src="images/logo-medigo-blanc.svg" alt="Medigo">
+        </a>
+
+        <!-- Menu de navigation : aria-current="page" indique la page où l'on se trouve -->
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="presence_medecins.html">Présence</a></li>
+                <li><a href="gestion_comptes.html">Comptes</a></li>
+                <li><a href="centres_salles.html" aria-current="page">Centres et salles</a></li>
+                <li><a href="gestion_faq.html">FAQ</a></li>
+            </ul>
+        </nav>
+
+        <!-- A droite : choix du centre affiché + déconnexion -->
+        <!-- L'admin gère tous les centres du groupe : il choisit lequel il regarde -->
+        <div class="zone-droite">
+            <label for="centre" class="cache">Centre affiché</label>
+            <select id="centre" name="centre">
+                <option>Centre Nord</option>
+                <option>Centre Sud</option>
+            </select>
+            <a href="connexion_pro.html">Déconnexion</a>
+        </div>
+
+    </header>
+
+
+    <!-- ====================================== -->
+    <!-- CONTENU PRINCIPAL                      -->
+    <!-- ====================================== -->
+
+    <main>
+
+        <h1>Centres et salles</h1>
+
+        <p class="sous-titre">Groupe Médical Les Tilleuls · 2 centres</p>
+
+        <!-- ================================== -->
+        <!-- UNE CARTE PAR CENTRE               -->
+        <!-- ================================== -->
+
+        <section class="carte">
+
+            <div class="titre-centre">
+                <div>
+                    <h2>Centre Nord</h2>
+                    <p class="adresse">12 rue de la République, 93000 Villeneuve · 01 23 45 67 89</p>
+                </div>
+                <a class="bouton" href="#">Modifier le centre</a>
+            </div>
+
+            <!-- La couleur aide le patient : la borne affiche la salle avec sa couleur -->
+            <table class="tableau">
+                    <thead>
+                        <tr>
+                            <th>Salle</th>
+                            <th>Type</th>
+                            <th>Étage</th>
+                            <th>Indication pour le patient</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                <tbody>
+                        <tr>
+                            <td><span class="rond" style="background-color: #2E86DE;"></span><strong>Salle d'attente A</strong></td>
+                            <td>Attente</td>
+                            <td>Rez-de-chaussée</td>
+                            <td>Juste à droite de l'accueil</td>
+                            <td><a class="bouton" href="#">Modifier</a></td>
+                        </tr>
+                        <tr>
+                            <td><span class="rond" style="background-color: #27AE60;"></span><strong>Salle d'attente B</strong></td>
+                            <td>Attente</td>
+                            <td>1er étage</td>
+                            <td>À gauche en sortant de l'ascenseur</td>
+                            <td><a class="bouton" href="#">Modifier</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bureau 3</strong></td>
+                            <td>Consultation</td>
+                            <td>Rez-de-chaussée</td>
+                            <td>–</td>
+                            <td><a class="bouton" href="#">Modifier</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bureau 8</strong></td>
+                            <td>Consultation</td>
+                            <td>1er étage</td>
+                            <td>–</td>
+                            <td><a class="bouton" href="#">Modifier</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bureau 9</strong></td>
+                            <td>Consultation</td>
+                            <td>1er étage</td>
+                            <td>–</td>
+                            <td><a class="bouton" href="#">Modifier</a></td>
+                        </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+        <section class="carte">
+
+            <div class="titre-centre">
+                <div>
+                    <h2>Centre Sud</h2>
+                    <p class="adresse">5 avenue Victor Hugo, 93000 Villeneuve · 01 98 76 54 32</p>
+                </div>
+                <a class="bouton" href="#">Modifier le centre</a>
+            </div>
+
+            <table class="tableau">
+                    <thead>
+                        <tr>
+                            <th>Salle</th>
+                            <th>Type</th>
+                            <th>Étage</th>
+                            <th>Indication pour le patient</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                <tbody>
+                        <tr>
+                            <td><span class="rond" style="background-color: #E67E22;"></span><strong>Salle d'attente</strong></td>
+                            <td>Attente</td>
+                            <td>Rez-de-chaussée</td>
+                            <td>Au fond du couloir</td>
+                            <td><a class="bouton" href="#">Modifier</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bureau 1</strong></td>
+                            <td>Consultation</td>
+                            <td>Rez-de-chaussée</td>
+                            <td>–</td>
+                            <td><a class="bouton" href="#">Modifier</a></td>
+                        </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+
+        <!-- ================================== -->
+        <!-- AJOUTER UNE SALLE                  -->
+        <!-- ================================== -->
+
+        <section class="carte">
+
+            <h2>Ajouter une salle</h2>
+
+            <form class="formulaire grille-formulaire" action="index.php?cible=salles&amp;fonction=ajouter" method="post">
+
+                <div class="champ">
+                    <label for="centre-salle">Centre</label>
+                    <select id="centre-salle" name="centre">
+                        <option>Centre Nord</option>
+                        <option>Centre Sud</option>
+                    </select>
+                </div>
+
+                <div class="champ">
+                    <label for="nom-salle">Nom de la salle</label>
+                    <input type="text" id="nom-salle" name="nom" placeholder="Ex. : Salle d'attente C" required>
+                </div>
+
+                <div class="champ">
+                    <label for="type-salle">Type</label>
+                    <select id="type-salle" name="type">
+                        <option value="attente">Salle d'attente</option>
+                        <option value="consultation">Bureau de consultation</option>
+                    </select>
+                </div>
+
+                <div class="champ">
+                    <label for="etage">Étage</label>
+                    <!-- type="number" : seulement des chiffres, min="0" = pas d'étage négatif -->
+                    <input type="number" id="etage" name="etage" min="0" value="0">
+                </div>
+
+                <div class="champ large">
+                    <label for="indication">Indication affichée au patient</label>
+                    <input type="text" id="indication" name="indication" placeholder="Ex. : 2e étage, première porte à droite">
+                </div>
+
+                <div class="champ">
+                    <label for="couleur">Couleur</label>
+                    <!-- type="color" ouvre une palette de couleurs -->
+                    <input type="color" id="couleur" name="couleur" value="#2E86DE">
+                </div>
+
+                <div class="champ">
+                    <button type="submit" class="bouton principal">Ajouter la salle</button>
+                </div>
+
+            </form>
+
+        </section>
+    </main>
+
+
+    <!-- ====================================== -->
+    <!-- FOOTER                                 -->
+    <!-- ====================================== -->
+
+    <footer>
+
+        <nav aria-label="Liens utiles">
+            <ul>
+                <li><a href="faq.php">FAQ</a></li>
+                <li class="separateur">·</li>
+                <li><a href="mentions_legales.html#cgu">Conditions générales d’utilisation</a></li>
+                <li class="separateur">·</li>
+                <li><a href="mentions_legales.html">Mentions légales</a></li>
+            </ul>
+        </nav>
+
+        <!-- Nom de la page actuelle, à droite -->
+        <p>Centres et salles</p>
+
+    </footer>
+
+</body>
+</html>

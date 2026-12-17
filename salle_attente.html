@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Salle d'attente – Medigo</title>
+
+    <!-- La seule feuille de style de cette page (elle contient déjà les styles communs du groupe) -->
+    <link rel="stylesheet" href="./css/salle_attente.css">
+</head>
+
+<!-- Écran que le médecin garde ouvert : ses patients du jour, leur statut, et la notification quand un patient arrive. -->
+
+<body>
+
+    <!-- ====================================== -->
+    <!-- HEADER : LOGO, MENU ET ZONE DE DROITE  -->
+    <!-- ====================================== -->
+
+    <header>
+
+        <!-- Logo Medigo, cliquable pour revenir à la page de départ de cet espace -->
+        <a class="logo" href="salle_attente.html">
+            <img src="images/logo-medigo-blanc.svg" alt="Medigo">
+        </a>
+
+        <!-- Menu de navigation : aria-current="page" indique la page où l'on se trouve -->
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="salle_attente.html" aria-current="page">Salle d'attente</a></li>
+                <li><a href="appeler-patient.php">Appeler</a></li>
+                <li><a href="documents_patients.html">Documents</a></li>
+                <li><a href="historique_medecin.html">Historique</a></li>
+                <li><a href="Ghalia/chiffres.html">Chiffres</a></li>
+            </ul>
+        </nav>
+
+        <!-- A droite : le médecin connecté et le bouton pour se déconnecter -->
+        <div class="zone-droite">
+            <span>Dr Karim Benali</span>
+            <a href="connexion_pro.html">Déconnexion</a>
+        </div>
+
+    </header>
+
+
+    <!-- ====================================== -->
+    <!-- CONTENU PRINCIPAL                      -->
+    <!-- ====================================== -->
+
+    <main>
+
+        <h1>Ma salle d'attente</h1>
+
+        <p class="sous-titre">Jeudi 18 décembre 2026 · Salle d'attente A, rez-de-chaussée</p>
+
+
+        <!-- ================================== -->
+        <!-- LES 3 COMPTEURS                    -->
+        <!-- ================================== -->
+
+        <!-- Plus tard le PHP comptera les patients dans la base (COUNT en SQL) -->
+        <div class="compteurs">
+
+            <div class="carte compteur">
+                <span class="nombre">2</span>
+                <span class="pastille attente">En attente</span>
+            </div>
+
+            <div class="carte compteur">
+                <span class="nombre">1</span>
+                <span class="pastille consultation">En consultation</span>
+            </div>
+
+            <div class="carte compteur">
+                <span class="nombre">1</span>
+                <span class="pastille vu">Vus aujourd'hui</span>
+            </div>
+
+        </div>
+
+
+        <!-- ================================== -->
+        <!-- LA LISTE DES PATIENTS DU JOUR      -->
+        <!-- ================================== -->
+
+        <section class="carte">
+
+            <h2>Patients du jour</h2>
+
+            <!-- Recherche par nom ou prénom (méthode GET : la recherche s'affiche dans l'adresse) -->
+            <form class="barre-outils" action="salle_attente.html" method="get">
+                <label for="recherche" class="cache">Rechercher un patient</label>
+                <input type="search" id="recherche" name="recherche" placeholder="Rechercher un patient (nom ou prénom)">
+
+                <label for="statut" class="cache">Filtrer par statut</label>
+                <select id="statut" name="statut">
+                    <option>Tous les statuts</option>
+                    <option>En attente</option>
+                    <option>En consultation</option>
+                    <option>Vu</option>
+                </select>
+
+                <button type="submit" class="bouton">Rechercher</button>
+            </form>
+
+            <!-- Un tableau : une ligne par patient, dans l'ordre d'arrivée -->
+            <table class="tableau">
+                <thead>
+                    <tr>
+                        <th>Arrivée</th>
+                        <th>Patient</th>
+                        <th>Rendez-vous</th>
+                        <th>Statut</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Patient en consultation : le médecin peut terminer -->
+                    <tr>
+                        <td>09:30</td>
+                        <td>Lucas Durand</td>
+                        <td>Oui</td>
+                        <td><span class="pastille consultation">En consultation</span></td>
+                        <td><a class="bouton" href="appeler-patient.php">Terminer</a></td>
+                    </tr>
+                    <!-- Patients en attente : le médecin peut les appeler -->
+                    <tr>
+                        <td>09:40</td>
+                        <td>Mohamed Ali</td>
+                        <td>Oui</td>
+                        <td><span class="pastille attente">En attente</span></td>
+                        <td><a class="bouton principal" href="appeler-patient.php">Appeler</a></td>
+                    </tr>
+                    <tr>
+                        <td>09:55</td>
+                        <td>Ali Mohamed</td>
+                        <td>Non</td>
+                        <td><span class="pastille attente">En attente</span></td>
+                        <td><a class="bouton" href="appeler-patient.php">Appeler</a></td>
+                    </tr>
+                    <!-- Patient déjà vu : plus d'action possible -->
+                    <tr>
+                        <td>08:45</td>
+                        <td>Léa Roux</td>
+                        <td>Oui</td>
+                        <td><span class="pastille vu">Vu</span></td>
+                        <td>–</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+
+        <!-- ================================== -->
+        <!-- LA NOTIFICATION "PATIENT ARRIVE"   -->
+        <!-- ================================== -->
+
+        <!-- Astuce sans JavaScript : une case à cocher cachée.
+             Cliquer sur la croix (le label) coche la case,
+             et le CSS cache la notification quand la case est cochée. -->
+        <input type="checkbox" id="fermer-notification" class="cache">
+
+        <!-- role="status" : un lecteur d'écran annonce le message quand il apparaît -->
+        <div class="notification" role="status">
+
+            <img src="images/logo-medigo-blanc.svg" alt="" class="notification-logo">
+
+            <div>
+                <p class="notification-titre">Nouveau patient</p>
+                <p class="notification-texte">Ali Mohamed est arrivé, il est en salle d'attente.</p>
+                <p class="notification-heure">Aujourd'hui à 09:55</p>
+            </div>
+
+            <label for="fermer-notification" class="notification-fermer" title="Fermer">×</label>
+
+        </div>
+    </main>
+
+
+    <!-- ====================================== -->
+    <!-- FOOTER                                 -->
+    <!-- ====================================== -->
+
+    <footer>
+
+        <nav aria-label="Liens utiles">
+            <ul>
+                <li><a href="faq.php">FAQ</a></li>
+                <li class="separateur">·</li>
+                <li><a href="mentions_legales.html#cgu">Conditions générales d’utilisation</a></li>
+                <li class="separateur">·</li>
+                <li><a href="mentions_legales.html">Mentions légales</a></li>
+            </ul>
+        </nav>
+
+        <!-- Nom de la page actuelle, à droite -->
+        <p>Salle d'attente</p>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Gestion de la FAQ – Medigo</title>
+
+    <!-- La seule feuille de style de cette page (elle contient déjà les styles communs du groupe) -->
+    <link rel="stylesheet" href="./css/gestion_faq.css">
+</head>
+
+<!-- Page où l'admin ajoute, modifie ou supprime les questions de la FAQ, sans toucher au code. -->
+
+<body>
+
+    <!-- ====================================== -->
+    <!-- HEADER : LOGO, MENU ET ZONE DE DROITE  -->
+    <!-- ====================================== -->
+
+    <header>
+
+        <!-- Logo Medigo, cliquable pour revenir à la page de départ de cet espace -->
+        <a class="logo" href="presence_medecins.html">
+            <img src="images/logo-medigo-blanc.svg" alt="Medigo">
+        </a>
+
+        <!-- Menu de navigation : aria-current="page" indique la page où l'on se trouve -->
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="presence_medecins.html">Présence</a></li>
+                <li><a href="gestion_comptes.html">Comptes</a></li>
+                <li><a href="centres_salles.html">Centres et salles</a></li>
+                <li><a href="gestion_faq.html" aria-current="page">FAQ</a></li>
+            </ul>
+        </nav>
+
+        <!-- A droite : choix du centre affiché + déconnexion -->
+        <!-- L'admin gère tous les centres du groupe : il choisit lequel il regarde -->
+        <div class="zone-droite">
+            <label for="centre" class="cache">Centre affiché</label>
+            <select id="centre" name="centre">
+                <option>Centre Nord</option>
+                <option>Centre Sud</option>
+            </select>
+            <a href="connexion_pro.html">Déconnexion</a>
+        </div>
+
+    </header>
+
+
+    <!-- ====================================== -->
+    <!-- CONTENU PRINCIPAL                      -->
+    <!-- ====================================== -->
+
+    <main>
+
+        <h1>Gestion de la FAQ</h1>
+
+        <p class="sous-titre">Les questions affichées sur la page FAQ du site. Le numéro donne l'ordre d'affichage.</p>
+
+        <!-- <ol> = liste numérotée : chaque question est une carte -->
+        <ol class="liste-questions">
+            <li class="carte question">
+                <span class="ordre">1</span>
+                <div class="contenu-question">
+                    <h3>Dois-je avoir un compte pour utiliser la borne ?</h3>
+                    <p>Non. Vous pouvez continuer sans compte : donnez simplement votre nom et votre prénom.</p>
+                </div>
+                <div class="actions">
+                    <a class="bouton" href="#">Modifier</a>
+                    <a class="bouton danger" href="#">Supprimer</a>
+                </div>
+            </li>
+            <li class="carte question">
+                <span class="ordre">2</span>
+                <div class="contenu-question">
+                    <h3>Comment savoir quand c'est mon tour ?</h3>
+                    <p>Votre médecin vient vous chercher en salle d'attente. La borne vous indique combien de personnes sont avant vous.</p>
+                </div>
+                <div class="actions">
+                    <a class="bouton" href="#">Modifier</a>
+                    <a class="bouton danger" href="#">Supprimer</a>
+                </div>
+            </li>
+            <li class="carte question">
+                <span class="ordre">3</span>
+                <div class="contenu-question">
+                    <h3>Qui peut voir mes documents ?</h3>
+                    <p>Seuls les médecins du groupe, pour préparer votre consultation.</p>
+                </div>
+                <div class="actions">
+                    <a class="bouton" href="#">Modifier</a>
+                    <a class="bouton danger" href="#">Supprimer</a>
+                </div>
+            </li>
+        </ol>
+
+
+        <!-- ================================== -->
+        <!-- AJOUTER UNE QUESTION               -->
+        <!-- ================================== -->
+
+        <section class="carte">
+
+            <h2>Ajouter une question</h2>
+
+            <form class="formulaire" action="index.php?cible=faq&amp;fonction=ajouter" method="post">
+
+                <label for="question">Question</label>
+                <input type="text" id="question" name="question" required>
+
+                <label for="reponse">Réponse</label>
+                <textarea id="reponse" name="reponse" rows="4" required></textarea>
+
+                <label for="ordre">Position dans la liste</label>
+                <input type="number" id="ordre" name="ordre" min="1" value="4" class="petit-champ">
+
+                <div>
+                    <button type="submit" class="bouton principal">Ajouter la question</button>
+                </div>
+
+            </form>
+
+        </section>
+    </main>
+
+
+    <!-- ====================================== -->
+    <!-- FOOTER                                 -->
+    <!-- ====================================== -->
+
+    <footer>
+
+        <nav aria-label="Liens utiles">
+            <ul>
+                <li><a href="faq.php">FAQ</a></li>
+                <li class="separateur">·</li>
+                <li><a href="mentions_legales.html#cgu">Conditions générales d’utilisation</a></li>
+                <li class="separateur">·</li>
+                <li><a href="mentions_legales.html">Mentions légales</a></li>
+            </ul>
+        </nav>
+
+        <!-- Nom de la page actuelle, à droite -->
+        <p>Gestion de la FAQ</p>
+
+    </footer>
+
+</body>
+</html>
